@@ -12,6 +12,11 @@ import {
 
 const dealsContainer = document.getElementById("deals-products");
 
+const DEALS_CACHE_KEY = "niplagFeaturedDealsV1";
+const CACHE_DURATION = 7 * 24 * 60 * 60 * 1000;
+
+let featuredDeals = [];
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;",
@@ -31,7 +36,7 @@ function safeImage(value) {
 
   if (
     /^images\/products\/[a-zA-Z0-9._/-]+\.(jpg|jpeg|png|webp)$/i.test(image) ||
-    /^https:\/\/[^\s]+$/i.test(image)
+    /^https:\/\/[^\s"'<>]+$/i.test(image)
   ) {
     return image;
   }
@@ -39,6 +44,7 @@ function safeImage(value) {
   return "";
 }
 
+// RENDER FEATURED DEALS
 function renderDeals(products) {
   if (!products.length) {
     dealsContainer.innerHTML = `
@@ -60,96 +66,154 @@ function renderDeals(products) {
   dealsContainer.innerHTML = products.map(product => {
     const image = safeImage(product.imageUrl);
 
-    return `
-      <article class="product-card">
+    const wholesale = Number(product.wholesalePrice || 0);
+    const retail = Number(product.suggestedRetailPrice || 0);
+    const margin = retail - wholesale;
 
-        <div style="position:relative;">
-          ${image ? `
-            <img
-              src="${escapeHTML(image)}"
-              alt="${escapeHTML(product.name)}"
-              loading="lazy"
-              style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block;"
-            >
+    const detailsLink =
+      `product.html?id=${encodeURIComponent(product.id)}`;
+
+    return `
+      <article class="product-card home-product-card deal-product-card">
+
+        <a href="${detailsLink}" class="product-open-link">
+
+          <div class="deal-image-wrap">
+
+            ${image ? `
+              <img
+                class="home-product-image"
+                src="${escapeHTML(image)}"
+                alt="${escapeHTML(product.name)}"
+                loading="lazy"
+              >
+            ` : `
+              <div class="notice">📦 Product image</div>
+            `}
+
+            <span class="deal-badge">
+              🔥 SPECIAL OFFER
+            </span>
+
+          </div>
+
+          <div class="product-info">
+
+            <h3>${escapeHTML(product.name)}</h3>
+
+            <p class="muted">
+              ${escapeHTML(product.category || "Other")}
+            </p>
+
+          </div>
+
+        </a>
+
+        ${product.verified === true
+          ? '<span class="home-verified">✓ VERIFIED</span>'
+          : ""}
+
+        <div class="deal-price-area">
+
+          <p class="home-product-price">
+            ${money(wholesale)}
+          </p>
+
+          <p class="deal-retail">
+            Suggested selling:
+            <strong>${retail > 0 ? money(retail) : "Not set"}</strong>
+          </p>
+
+          ${retail > 0 && margin > 0 ? `
+            <p class="deal-margin">
+              Potential gross margin: ${money(margin)}
+            </p>
           ` : ""}
 
-          <span style="
-            position:absolute;
-            top:10px;
-            left:10px;
-            background:#e84920;
-            color:white;
-            padding:6px 11px;
-            border-radius:20px;
-            font-size:12px;
-            font-weight:bold;
-            box-shadow:0 2px 6px rgba(0,0,0,0.2);
-          ">🔥 HOT DEAL</span>
+        </div>
+
+        <div class="home-meta-row">
+
+          <p class="home-location">
+            📍 ${escapeHTML(
+              String(product.supplierLocation || "Not specified")
+                .replace(/^\\s*📍?\\s*wholesaler\\s*:\\s*/i, "")
+            )}
+          </p>
+
+          <p class="home-moq">
+            📦 MOQ: ${escapeHTML(product.moq || 1)}
+          </p>
+
         </div>
 
         <div class="product-info">
 
-          <div class="admin-product-tags">
-            <span class="admin-tag">🔥 Special Offer</span>
-
-            ${product.verified === true
-              ? '<span class="admin-tag">Verified</span>'
-              : ""}
-          </div>
-
-          <h3>${escapeHTML(product.name)}</h3>
-
-          <p class="muted">
-            ${escapeHTML(product.category || "")}
-          </p>
-
-          <p>
-            Wholesale price:
-            <strong>${money(product.wholesalePrice)}</strong>
-          </p>
-
-          <p>
-            Suggested selling:
-            <strong>
-              ${Number(product.suggestedRetailPrice) > 0
-                ? money(product.suggestedRetailPrice)
-                : "Not set"}
-            </strong>
-          </p>
-
-          <p class="muted">
-            Location: ${escapeHTML(product.supplierLocation || "Not specified")}
-          </p>
-
-          <p class="muted">
-            Minimum order: ${escapeHTML(product.moq || 1)}
-          </p>
-
-          <a
-            href="product.html?id=${encodeURIComponent(product.id)}"
-            class="btn btn-accent"
-          >
+          <a href="${detailsLink}" class="btn btn-accent">
             View deal
           </a>
 
         </div>
+
       </article>
     `;
   }).join("");
 }
 
+// LOAD CACHED DEALS FIRST
+function loadCachedDeals() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(DEALS_CACHE_KEY) || "null"
+    );
+
+    if (
+      saved &&
+      Array.isArray(saved.products) &&
+      Date.now() - saved.savedAt < CACHE_DURATION
+    ) {
+      featuredDeals = saved.products;
+      renderDeals(featuredDeals);
+      return true;
+    }
+  } catch (error) {
+    console.warn("Deals cache unavailable:", error);
+  }
+
+  return false;
+}
+
+// SAVE FRESH DEALS
+function saveDealsCache(products) {
+  try {
+    localStorage.setItem(
+      DEALS_CACHE_KEY,
+      JSON.stringify({
+        savedAt: Date.now(),
+        products
+      })
+    );
+  } catch (error) {
+    console.warn("Could not save deals cache:", error);
+  }
+}
+
+// FETCH LATEST DEALS FROM FIREBASE
 async function loadDeals() {
   if (!dealsContainer) {
     console.error("Deals container not found.");
     return;
   }
 
-  dealsContainer.innerHTML = `
-    <div class="notice">Loading special offers...</div>
-  `;
+  const hasCachedDeals = loadCachedDeals();
+
+  if (!hasCachedDeals) {
+    dealsContainer.innerHTML = `
+      <div class="notice">Loading special offers...</div>
+    `;
+  }
 
   try {
-    // Load published products using one Firestore filter.
     const publishedQuery = query(
       collection(db, "products"),
       where("status", "==", "published")
@@ -157,27 +221,50 @@ async function loadDeals() {
 
     const snapshot = await getDocs(publishedQuery);
 
-    // Filter featured deals in JavaScript.
     const deals = snapshot.docs
-      .map(item => ({
-        id: item.id,
-        ...item.data()
-      }))
-      .filter(product => product.featuredDeal === true);
+      .map(item => {
+        const product = item.data();
 
-    renderDeals(deals);
+        return {
+          id: item.id,
+          name: product.name || "",
+          category: product.category || "Other",
+          imageUrl: product.imageUrl || "",
+          verified: product.verified === true,
+          wholesalePrice: Number(product.wholesalePrice || 0),
+          suggestedRetailPrice: Number(product.suggestedRetailPrice || 0),
+          supplierLocation: product.supplierLocation || "",
+          moq: product.moq || 1
+        };
+      })
+      .filter(product => {
+        const original = snapshot.docs.find(
+          item => item.id === product.id
+        );
+
+        return original?.data().featuredDeal === true;
+      });
+
+    featuredDeals = deals;
+
+    saveDealsCache(featuredDeals);
+
+    renderDeals(featuredDeals);
 
   } catch (error) {
     console.error("Deals loading error:", error);
 
-    dealsContainer.innerHTML = `
-      <div class="notice">
-        <h3>Unable to load special offers.</h3>
-        <p>${escapeHTML(error.message || "Unknown error")}</p>
-      </div>
-    `;
+    // Keep cached deals visible if Firebase is unavailable
+    if (!hasCachedDeals) {
+      dealsContainer.innerHTML = `
+        <div class="notice">
+          <h3>Unable to load special offers.</h3>
+          <p>Please check your internet connection and try again.</p>
+        </div>
+      `;
+    }
   }
 }
 
 loadDeals();
-              
+      
