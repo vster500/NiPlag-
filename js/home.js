@@ -126,9 +126,6 @@ function renderHomeProducts() {
             ${escapeHTML(product.category || "Other")}
           </p>
 
-          <p class="muted">
-            ${escapeHTML(product.description || "")}
-          </p>
 
 <p class="home-product-price">
   ${money(product.wholesalePrice)}
