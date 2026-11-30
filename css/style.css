@@ -3141,4 +3141,75 @@ main > a.btn[href*="wa.me/254754058116"] {
   color: #ffffff !important;
   }
 
+/* NIPLAG FEATURED DEAL CARDS */
+
+.deal-product-card {
+  overflow: hidden;
+}
+
+.deal-image-wrap {
+  position: relative;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+
+.deal-image-wrap .home-product-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+}
+
+.deal-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  background: #e84920;
+  color: #fff;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.deal-product-card .product-info {
+  padding: 10px;
+}
+
+.deal-product-card .product-info h3 {
+  margin-bottom: 4px;
+}
+
+.deal-price-area {
+  padding: 0 10px 8px;
+}
+
+.deal-price-area .home-product-price {
+  margin: 0;
+}
+
+.deal-retail {
+  font-size: 12px;
+  margin: 5px 0 2px;
+}
+
+.deal-margin {
+  font-size: 11px;
+  font-weight: 700;
+  color: #477d32;
+  margin: 3px 0;
+}
+
+.deal-product-card .home-meta-row {
+  padding: 0 10px 8px;
+}
+
+.deal-product-card > .product-info:last-child {
+  padding-top: 0;
+}
+
+.deal-product-card > .product-info:last-child .btn {
+  width: 100%;
+  }
+
 
