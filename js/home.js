@@ -18,6 +18,7 @@ const bucketCount = document.getElementById("bucket-count");
 const bucketItems = document.getElementById("bucket-items");
 
 const BUCKET_KEY = "niplagShoppingBucketV1";
+const HOME_PRODUCTS_CACHE_KEY = "niplagHomeProductsV1";
 
 let bucket = loadBucket();
 let publishedProducts = [];
@@ -49,11 +50,35 @@ function safeImage(value) {
   return "";
 }
 
-// LOAD PUBLISHED PRODUCTS
-async function loadHomeProducts() {
-  productsContainer.innerHTML =
-    '<div class="notice">Loading wholesale products...</div>';
 
+// LOAD CACHED PRODUCTS FIRST, THEN REFRESH FROM FIREBASE
+async function loadHomeProducts() {
+
+  // 1. DISPLAY SAVED PRODUCTS IMMEDIATELY
+  try {
+    const savedCache = JSON.parse(
+      localStorage.getItem(HOME_PRODUCTS_CACHE_KEY) || "null"
+    );
+
+    if (
+      savedCache &&
+      Array.isArray(savedCache.products) &&
+      Date.now() - savedCache.savedAt < 7 * 24 * 60 * 60 * 1000
+    ) {
+      publishedProducts = savedCache.products;
+      renderHomeProducts();
+    }
+  } catch (error) {
+    console.warn("Homepage cache unavailable:", error);
+  }
+
+  // Show loading only when there are no cached products
+  if (!publishedProducts.length) {
+    productsContainer.innerHTML =
+      '<div class="notice">Loading wholesale products...</div>';
+  }
+
+  // 2. FETCH THE LATEST PRODUCTS FROM FIREBASE
   try {
     const productsQuery = query(
       collection(db, "products"),
@@ -63,23 +88,52 @@ async function loadHomeProducts() {
 
     const snapshot = await getDocs(productsQuery);
 
-    publishedProducts = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
+    publishedProducts = snapshot.docs.map(item => {
+      const product = item.data();
 
+      // Keep only fields needed by the homepage
+      return {
+        id: item.id,
+        name: product.name || "",
+        category: product.category || "Other",
+        imageUrl: product.imageUrl || "",
+        verified: product.verified === true,
+        wholesalePrice: Number(product.wholesalePrice || 0),
+        supplierLocation: product.supplierLocation || "",
+        moq: product.moq || 1
+      };
+    });
+
+    // 3. SAVE THE FRESH PRODUCTS FOR THE NEXT VISIT
+    try {
+      localStorage.setItem(
+        HOME_PRODUCTS_CACHE_KEY,
+        JSON.stringify({
+          savedAt: Date.now(),
+          products: publishedProducts
+        })
+      );
+    } catch (error) {
+      console.warn("Could not save homepage cache:", error);
+    }
+
+    // 4. DISPLAY THE FRESH PRODUCTS
     renderHomeProducts();
 
   } catch (error) {
     console.error("Product loading error:", error);
 
-    productsContainer.innerHTML = `
-      <div class="notice">
-        Products are temporarily unavailable.
-        Please try again later.
-      </div>`;
+    // Keep cached products visible if Firebase is unavailable
+    if (!publishedProducts.length) {
+      productsContainer.innerHTML = `
+        <div class="notice">
+          Products are temporarily unavailable.
+          Please try again later.
+        </div>`;
+    }
   }
 }
+  
 
 // DISPLAY PRODUCTS
 function renderHomeProducts() {
