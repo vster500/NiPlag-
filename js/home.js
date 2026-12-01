@@ -52,6 +52,7 @@ function safeImage(value) {
 }
 
 
+
 // LOAD CACHED PRODUCTS FIRST, THEN REFRESH FROM FIREBASE
 async function loadHomeProducts() {
 
@@ -73,20 +74,19 @@ async function loadHomeProducts() {
     console.warn("Homepage cache unavailable:", error);
   }
 
-    // Show a small refresh message while Firebase is checked
+  // 2. SHOW SMALL FIREBASE REFRESH MESSAGE
   if (latestProductsStatus) {
     latestProductsStatus.textContent =
       "Checking for latest products...";
     latestProductsStatus.style.display = "block";
   }
 
-  // Show the large loading notice only when there are no cached products
   if (!publishedProducts.length) {
     productsContainer.innerHTML =
       '<div class="notice">Loading wholesale products...</div>';
   }
 
-  // 2. FETCH THE LATEST PRODUCTS FROM FIREBASE
+  // 3. FETCH LATEST PRODUCTS FROM FIREBASE
   try {
     const productsQuery = query(
       collection(db, "products"),
@@ -99,7 +99,6 @@ async function loadHomeProducts() {
     publishedProducts = snapshot.docs.map(item => {
       const product = item.data();
 
-      // Keep only fields needed by the homepage
       return {
         id: item.id,
         name: product.name || "",
@@ -112,7 +111,7 @@ async function loadHomeProducts() {
       };
     });
 
-    // 3. SAVE THE FRESH PRODUCTS FOR THE NEXT VISIT
+    // 4. SAVE FRESH PRODUCTS TO CACHE
     try {
       localStorage.setItem(
         HOME_PRODUCTS_CACHE_KEY,
@@ -123,20 +122,26 @@ async function loadHomeProducts() {
       );
     } catch (error) {
       console.warn("Could not save homepage cache:", error);
-       if (latestProductsStatus) {
-      latestProductsStatus.textContent = publishedProducts.length
-        ? "Showing saved products. Couldn't refresh right now."
-        : "Couldn't load the latest products. Please try again later.";
- }
+    }
 
-    // 4. DISPLAY THE FRESH PRODUCTS
+    // 5. DISPLAY FRESH PRODUCTS
     renderHomeProducts();
 
     if (latestProductsStatus) {
       latestProductsStatus.textContent = "Latest products updated.";
+
       setTimeout(() => {
         latestProductsStatus.style.display = "none";
       }, 2000);
+    }
+
+  } catch (error) {
+    console.error("Product loading error:", error);
+
+    if (latestProductsStatus) {
+      latestProductsStatus.textContent = publishedProducts.length
+        ? "Showing saved products. Couldn't refresh right now."
+        : "Couldn't load the latest products. Please try again later.";
     }
 
     // Keep cached products visible if Firebase is unavailable
@@ -148,7 +153,8 @@ async function loadHomeProducts() {
         </div>`;
     }
   }
-}
+      }
+                 
   
 
 // DISPLAY PRODUCTS
