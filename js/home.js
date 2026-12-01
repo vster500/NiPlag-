@@ -10,6 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
 const productsContainer = document.getElementById("home-products");
+const latestProductsStatus = document.getElementById("latest-products-status");
 
 const bucketButton = document.getElementById("bucket-button");
 const bucketPanel = document.getElementById("bucket-panel");
@@ -72,7 +73,14 @@ async function loadHomeProducts() {
     console.warn("Homepage cache unavailable:", error);
   }
 
-  // Show loading only when there are no cached products
+    // Show a small refresh message while Firebase is checked
+  if (latestProductsStatus) {
+    latestProductsStatus.textContent =
+      "Checking for latest products...";
+    latestProductsStatus.style.display = "block";
+  }
+
+  // Show the large loading notice only when there are no cached products
   if (!publishedProducts.length) {
     productsContainer.innerHTML =
       '<div class="notice">Loading wholesale products...</div>';
@@ -115,13 +123,21 @@ async function loadHomeProducts() {
       );
     } catch (error) {
       console.warn("Could not save homepage cache:", error);
-    }
+       if (latestProductsStatus) {
+      latestProductsStatus.textContent = publishedProducts.length
+        ? "Showing saved products. Couldn't refresh right now."
+        : "Couldn't load the latest products. Please try again later.";
+ }
 
     // 4. DISPLAY THE FRESH PRODUCTS
     renderHomeProducts();
 
-  } catch (error) {
-    console.error("Product loading error:", error);
+    if (latestProductsStatus) {
+      latestProductsStatus.textContent = "Latest products updated.";
+      setTimeout(() => {
+        latestProductsStatus.style.display = "none";
+      }, 2000);
+    }
 
     // Keep cached products visible if Firebase is unavailable
     if (!publishedProducts.length) {
