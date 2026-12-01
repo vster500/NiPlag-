@@ -378,11 +378,93 @@
   line-height: 1.3;
   max-height: 2.6em;
                  }
-        
+    /* =================================
+   NIPLAG CHRISTMAS MARKET THEME
+================================= */
+
+.christmas-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  margin: 15px 0 22px;
+  padding: 20px 14px;
+  border-radius: 13px;
+  background: linear-gradient(120deg, #102b24, #174b36);
+  border: 1px solid #c8a84e;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16,43,36,0.15);
+}
+
+.christmas-tree {
+  font-size: 48px;
+  flex-shrink: 0;
+}
+
+.christmas-content {
+  position: relative;
+  z-index: 2;
+}
+
+.christmas-label {
+  color: #f2d58a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.christmas-content h2 {
+  color: #ffffff;
+  font-size: 19px;
+  margin: 5px 0;
+  line-height: 1.2;
+}
+
+.christmas-content p {
+  color: #e4eee8;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 5px 0 12px;
+}
+
+.christmas-button {
+  display: inline-block;
+  background: #e5bd61;
+  color: #102b24;
+  padding: 8px 11px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.christmas-decoration {
+  position: absolute;
+  right: 12px;
+  top: 5px;
+  color: #e5bd61;
+  font-size: 25px;
+  opacity: 0.7;
+}
+
+/* TEMPORARY CHRISTMAS ACCENTS */
+
+.christmas-theme .site-header {
+  border-bottom: 3px solid #c8a84e;
+}
+
+.christmas-theme .category-btn {
+  border-color: #d9c68f;
+}
+
+.christmas-theme .section-title {
+  text-decoration-color: #c8a84e;
+      }    
   </style>
 </head>
 
-<body>
+<body class="christmas-theme">
 
   <!-- HEADER -->
   <header class="site-header">
@@ -399,6 +481,27 @@
   </header>
 
   <main class="container">
+    <!-- NIPLAG CHRISTMAS MARKET -->
+<section class="christmas-banner">
+  <div class="christmas-tree">🎄</div>
+
+  <div class="christmas-content">
+    <span class="christmas-label">SEASONAL SPECIAL</span>
+
+    <h2>NiPlag Christmas Market</h2>
+
+    <p>
+      Discover shoes, clothing, gifts and wholesale deals
+      for the festive season.
+    </p>
+
+    <a href="search.html" class="christmas-button">
+      Explore Christmas Finds →
+    </a>
+  </div>
+
+  <div class="christmas-decoration">✦</div>
+</section>
 
     <!-- HERO -->
     <section style="padding:30px 0;">
@@ -434,6 +537,8 @@
     <a class="category-btn" href="search.html?category=Farming">Farming</a>
     <a class="category-btn" href="search.html?category=Home%20%26%20Living">Home & Living</a>
     <a class="category-btn" href="search.html?category=Building%20%26%20Construction">Building & Construction</a>
+    <a class="category-btn" href="search.html?category=Clothing">Clothing 👗</a>
+    <a class="category-btn" href="search.html?category=Shoes%20%26%20Footwear">Shoes & Footwear 👟</a>
     <a class="category-btn" href="search.html?category=Fashion%20%26%20Accessories">Fashion & Accessories</a>
     <a class="category-btn" href="search.html?category=Others">Others</a>
   </div>
