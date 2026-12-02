@@ -44,6 +44,7 @@ function safeImage(value) {
   return "";
 }
 
+
 // RENDER FEATURED DEALS
 function renderDeals(products) {
   if (!products.length) {
@@ -73,84 +74,99 @@ function renderDeals(products) {
     const detailsLink =
       `product.html?id=${encodeURIComponent(product.id)}`;
 
+    let marginDisplay = "";
+
+    if (retail > 0 && margin > 0) {
+      marginDisplay = `
+        <div class="deal-margin-box">
+          <span>Potential gross margin</span>
+          <strong>${money(margin)}</strong>
+        </div>
+      `;
+    } else if (retail > 0 && margin <= 0) {
+      marginDisplay = `
+        <div class="deal-margin-warning">
+          Resale price needs review
+        </div>
+      `;
+    }
+
     return `
-      <article class="product-card home-product-card deal-product-card">
+      <article class="product-card deal-card">
 
-        <a href="${detailsLink}" class="product-open-link">
+        <a href="${detailsLink}" class="deal-card-link">
 
-          <div class="deal-image-wrap">
-
+          <div class="deal-card-image">
             ${image ? `
               <img
-                class="home-product-image"
                 src="${escapeHTML(image)}"
                 alt="${escapeHTML(product.name)}"
                 loading="lazy"
               >
             ` : `
-              <div class="notice">📦 Product image</div>
+              <div class="deal-image-placeholder">
+                📦
+              </div>
             `}
 
             <span class="deal-badge">
-              🔥 SPECIAL OFFER
+              SPECIAL FIND
             </span>
-
-          </div>
-
-          <div class="product-info">
-
-            <h3>${escapeHTML(product.name)}</h3>
-
-            <p class="muted">
-              ${escapeHTML(product.category || "Other")}
-            </p>
-
           </div>
 
         </a>
 
-        ${product.verified === true
-          ? '<span class="home-verified">✓ VERIFIED</span>'
-          : ""}
+        <div class="deal-card-body">
 
-        <div class="deal-price-area">
+          <div class="deal-card-topline">
+            <span class="deal-category">
+              ${escapeHTML(product.category || "Other")}
+            </span>
 
-          <p class="home-product-price">
-            ${money(wholesale)}
-          </p>
+            ${product.verified === true ? `
+              <span class="deal-verified">
+                ✓ Verified
+              </span>
+            ` : ""}
+          </div>
 
-          <p class="deal-retail">
-            Suggested selling:
-            <strong>${retail > 0 ? money(retail) : "Not set"}</strong>
-          </p>
+          <a href="${detailsLink}" class="deal-card-link">
+            <h3 class="deal-product-name">
+              ${escapeHTML(product.name)}
+            </h3>
+          </a>
 
-          ${retail > 0 && margin > 0 ? `
-            <p class="deal-margin">
-              Potential gross margin: ${money(margin)}
-            </p>
-          ` : ""}
+          <div class="deal-wholesale">
+            <span>Wholesale price</span>
+            <strong>${money(wholesale)}</strong>
+          </div>
 
-        </div>
+          <div class="deal-price-details">
 
-        <div class="home-meta-row">
+            <div class="deal-retail-box">
+              <span>Suggested selling</span>
+              <strong>${retail > 0 ? money(retail) : "Not set"}</strong>
+            </div>
 
-          <p class="home-location">
-            📍 ${escapeHTML(
-              String(product.supplierLocation || "Not specified")
-                .replace(/^\\s*📍?\\s*wholesaler\\s*:\\s*/i, "")
-            )}
-          </p>
+            ${marginDisplay}
 
-          <p class="home-moq">
-            📦 MOQ: ${escapeHTML(product.moq || 1)}
-          </p>
+          </div>
 
-        </div>
+          <div class="deal-card-meta">
+            <span>
+              📍 ${escapeHTML(
+                String(product.supplierLocation || "Not specified")
+                  .replace(/^\s*📍?\s*wholesaler\s*:\s*/i, "")
+              )}
+            </span>
 
-        <div class="product-info">
+            <span>
+              MOQ: ${escapeHTML(product.moq || 1)}
+            </span>
+          </div>
 
-          <a href="${detailsLink}" class="btn btn-accent">
-            View deal
+          <a href="${detailsLink}" class="deal-view-button">
+            View deal →
           </a>
 
         </div>
@@ -158,7 +174,7 @@ function renderDeals(products) {
       </article>
     `;
   }).join("");
-}
+  }
 
 // LOAD CACHED DEALS FIRST
 function loadCachedDeals() {
