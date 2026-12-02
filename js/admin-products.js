@@ -127,6 +127,64 @@ async function loadProducts() {
     setStatus("Could not load products: " + error.message);
   }
 }
+function escapeXml(value) {
+  return String(value).replace(/[<>&'"]/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&apos;"
+  })[char]);
+}
+
+function generateProductSitemap() {
+  const published = products.filter(product =>
+    product.status === "published"
+  );
+
+  const urls = [
+    "https://niplag.co.ke/",
+    "https://niplag.co.ke/categories.html",
+    "https://niplag.co.ke/search.html",
+    "https://niplag.co.ke/deals.html",
+    "https://niplag.co.ke/plag-product.html",
+    "https://niplag.co.ke/request-item.html",
+    "https://niplag.co.ke/calculator.html",
+    ...published.map(product =>
+      `https://niplag.co.ke/product.html?id=${encodeURIComponent(product.id)}`
+    )
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(url => `  <url>
+    <loc>${escapeXml(url)}</loc>
+  </url>`).join("\n")}
+</urlset>`;
+
+  const blob = new Blob([xml], {
+    type: "application/xml;charset=utf-8"
+  });
+
+  const downloadUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = downloadUrl;
+  link.download = "sitemap.xml";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(downloadUrl);
+
+  const status = document.getElementById("sitemap-status");
+
+  if (status) {
+    status.textContent =
+      `Generated sitemap with ${published.length} published products. Upload this sitemap.xml to the root of your GitHub repository, replacing the old one.`;
+  }
+}
 
 function updateFeeVisibility() {
   const isFree = accessSelect.value === "free";
@@ -579,6 +637,11 @@ async function startAdminProducts() {
     updateFeeVisibility();
     showImagePreview("");
     await loadProducts();
+    const sitemapButton = document.getElementById("generate-sitemap");
+
+if (sitemapButton) {
+  sitemapButton.addEventListener("click", generateProductSitemap);
+  }
 
   } catch (error) {
     console.error(error);
