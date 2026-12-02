@@ -72,7 +72,80 @@ async function loadProduct() {
 }
 
 function displayProduct(product) {
-  document.title = `${product.name || "Product"} | NiPlag`;
+    // PRODUCT SEO METADATA
+  const productName = product.name || "Wholesale Product";
+  const productDescription = product.description ||
+    `Discover ${productName} on NiPlag.`;
+
+  const productPrice = Number(product.wholesalePrice || 0);
+
+  document.title = `${productName} | Wholesale on NiPlag`;
+
+  const metaDescription =
+    `${productDescription} Wholesale price: KES ${productPrice.toLocaleString("en-KE")}.`
+      .slice(0, 155);
+
+  let descriptionTag = document.querySelector(
+    'meta[name="description"]'
+  );
+
+  if (!descriptionTag) {
+    descriptionTag = document.createElement("meta");
+    descriptionTag.name = "description";
+    document.head.appendChild(descriptionTag);
+  }
+
+  descriptionTag.content = metaDescription;
+
+  const canonicalUrl =
+    window.location.origin +
+    window.location.pathname +
+    "?id=" + encodeURIComponent(product.id);
+
+  let canonicalTag = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonicalTag) {
+    canonicalTag = document.createElement("link");
+    canonicalTag.rel = "canonical";
+    document.head.appendChild(canonicalTag);
+  }
+
+  canonicalTag.href = canonicalUrl;
+
+  const seoImagePath = safeImage(product.imageUrl);
+
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": productName,
+    "description": productDescription,
+    "sku": product.id,
+    "category": product.category || "Other",
+    "image": seoImagePath
+      ? [new URL(seoImagePath, window.location.href).href]
+      : undefined,
+    "offers": productPrice > 0
+      ? {
+          "@type": "Offer",
+          "url": canonicalUrl,
+          "priceCurrency": "KES",
+          "price": productPrice.toString()
+        }
+      : undefined
+  };
+
+  let schemaScript = document.getElementById("product-schema");
+
+  if (!schemaScript) {
+    schemaScript = document.createElement("script");
+    schemaScript.id = "product-schema";
+    schemaScript.type = "application/ld+json";
+    document.head.appendChild(schemaScript);
+  }
+
+  schemaScript.textContent = JSON.stringify(productSchema);
 
   document.getElementById("product-name").textContent =
     product.name || "Unnamed product";
