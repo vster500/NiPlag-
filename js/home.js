@@ -5,8 +5,7 @@ import {
   collection,
   getDocs,
   query,
-  where,
-  limit
+  where
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
 const productsContainer = document.getElementById("home-products");
@@ -89,10 +88,9 @@ async function loadHomeProducts() {
   // 3. FETCH LATEST PRODUCTS FROM FIREBASE
   try {
     const productsQuery = query(
-      collection(db, "products"),
-      where("status", "==", "published"),
-      limit(8)
-    );
+  collection(db, "products"),
+  where("status", "==", "published")
+);
 
     const snapshot = await getDocs(productsQuery);
 
@@ -168,7 +166,15 @@ function renderHomeProducts() {
     return;
   }
 
-  productsContainer.innerHTML = publishedProducts.map(product => {
+    const displayProducts = [...publishedProducts];
+
+for (let i = displayProducts.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [displayProducts[i], displayProducts[j]] =
+    [displayProducts[j], displayProducts[i]];
+}
+
+productsContainer.innerHTML = displayProducts.slice(0, 8).map(product => {
     const image = safeImage(product.imageUrl);
     const detailsLink =
       `product.html?id=${encodeURIComponent(product.id)}`;
