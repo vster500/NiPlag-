@@ -3,9 +3,10 @@ import { db } from "./firebase.js";
 
 import {
   doc,
-  getDoc
+  getDoc,
+  setDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
-
 const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
 
@@ -14,6 +15,51 @@ const errorBox = document.getElementById("product-error");
 const content = document.getElementById("product-content");
 
 const NIPLAG_WHATSAPP = "254754058116";
+// PRODUCT VIEW TRACKING
+const VISITOR_ID_KEY = "niplagVisitorIdV1";
+
+function getVisitorId() {
+  let visitorId = localStorage.getItem(VISITOR_ID_KEY);
+
+  if (!visitorId) {
+    visitorId = crypto.randomUUID
+      ? crypto.randomUUID()
+      : "visitor_" + Date.now() + "_" +
+        Math.random().toString(36).slice(2);
+
+    localStorage.setItem(VISITOR_ID_KEY, visitorId);
+  }
+
+  return visitorId;
+}
+
+async function trackProductView(productId) {
+  try {
+    const visitorId = getVisitorId();
+
+    const activityDate = new Date()
+      .toISOString()
+      .slice(0, 10);
+
+    const activityId =
+      `view_${productId}_${visitorId}_${activityDate}`;
+
+    await setDoc(
+      doc(db, "productActivity", activityId),
+      {
+        productId: productId,
+        visitorId: visitorId,
+        eventType: "view",
+        activityDate: activityDate,
+        createdAt: serverTimestamp()
+      }
+    );
+
+  } catch (error) {
+    // Duplicate submissions are rejected by Firestore rules.
+    console.warn("Product view tracking unavailable:", error);
+  }
+}
 
 function money(value) {
   return "KES " + Number(value || 0).toLocaleString("en-KE");
@@ -63,7 +109,8 @@ async function loadProduct() {
       return;
     }
 
-    displayProduct(product);
+    trackProductView(product.id);
+displayProduct(product);
 
   } catch (error) {
     console.error("Product details error:", error);
