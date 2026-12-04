@@ -18,7 +18,7 @@ const bucketCount = document.getElementById("bucket-count");
 const bucketItems = document.getElementById("bucket-items");
 
 const BUCKET_KEY = "niplagShoppingBucketV1";
-const HOME_PRODUCTS_CACHE_KEY = "niplagHomeProductsV1";
+const HOME_PRODUCTS_CACHE_KEY = "niplagHomeProductsV2";
 
 let bucket = loadBucket();
 let publishedProducts = [];
@@ -98,15 +98,18 @@ async function loadHomeProducts() {
       const product = item.data();
 
       return {
-        id: item.id,
-        name: product.name || "",
-        category: product.category || "Other",
-        imageUrl: product.imageUrl || "",
-        verified: product.verified === true,
-        wholesalePrice: Number(product.wholesalePrice || 0),
-        supplierLocation: product.supplierLocation || "",
-        moq: product.moq || 1
-      };
+  id: item.id,
+  name: product.name || "",
+  category: product.category || "Other",
+  imageUrl: product.imageUrl || "",
+  verified: product.verified === true,
+  wholesalePrice: Number(product.wholesalePrice || 0),
+  supplierLocation: product.supplierLocation || "",
+  moq: product.moq || 1,
+  createdAt: product.createdAt?.toMillis
+    ? product.createdAt.toMillis()
+    : 0
+};
     });
 
     // 4. SAVE FRESH PRODUCTS TO CACHE
@@ -166,13 +169,8 @@ function renderHomeProducts() {
     return;
   }
 
-    const displayProducts = [...publishedProducts];
-
-for (let i = displayProducts.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [displayProducts[i], displayProducts[j]] =
-    [displayProducts[j], displayProducts[i]];
-}
+    const displayProducts = [...publishedProducts]
+  .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
 
 productsContainer.innerHTML = displayProducts.slice(0, 8).map(product => {
     const image = safeImage(product.imageUrl);
