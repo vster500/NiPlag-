@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b24">
+  <meta name="description" content="Explore NiPlag marketplace insights, trending wholesale products and the Plagtometer.">
+  <title>NiPlag Insights | Marketplace Trends</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .insights-container {
+      width: min(1100px, 94%);
+      margin: 25px auto 50px;
+    }
+
+    .insights-hero {
+      background: #102b24;
+      color: white;
+      padding: 28px 20px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+    }
+
+    .insights-hero p {
+      color: #d2ded8;
+    }
+
+    .insights-section {
+      background: #f4f7f3;
+      border: 1px solid #dce7dc;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .insight-card {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e2e8e2;
+    }
+
+    .insight-card strong {
+      display: block;
+      font-size: 25px;
+      margin-top: 8px;
+      color: #102b24;
+    }
+
+    .pm-card {
+      background: #102b24;
+      color: white;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .pm-card p {
+      color: #d2ded8;
+    }
+
+    .insights-empty {
+      background: white;
+      padding: 22px;
+      border-radius: 10px;
+      text-align: center;
+      color: #68756d;
+    }
+
+    .insights-period {
+      font-size: 13px;
+      color: #68756d;
+    }
+
+    @media (min-width: 700px) {
+      .insights-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo">Ni<span>Plag</span></a>
+</header>
+
+<main class="insights-container">
+
+  <section class="insights-hero">
+    <p>UNDERSTAND THE MARKET</p>
+    <h1>NiPlag Insights</h1>
+    <p>
+      Discover what buyers are viewing, saving and showing
+      interest in across the wholesale marketplace.
+    </p>
+  </section>
+
+  <section class="insights-section">
+    <h2>Marketplace Overview</h2>
+    <p class="insights-period">Marketplace activity statistics</p>
+
+    <div class="insights-grid">
+      <div class="insight-card">
+        <span>Product views</span>
+        <strong id="total-views">—</strong>
+      </div>
+
+      <div class="insight-card">
+        <span>Bucket additions</span>
+        <strong id="total-bucket-adds">—</strong>
+      </div>
+
+      <div class="insight-card">
+        <span>Unlock taps</span>
+        <strong id="total-unlocks">—</strong>
+      </div>
+
+      <div class="insight-card">
+        <span>Trending products</span>
+        <strong id="trending-count">—</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="insights-section">
+    <h2>🔥 Trending Products</h2>
+    <p class="insights-period">Ranked by recent buyer engagement</p>
+
+    <div id="trending-products" class="insights-empty">
+      Insights statistics are being prepared.
+    </div>
+  </section>
+
+  <section class="insights-section">
+    <h2>📊 Plagtometer (PM)</h2>
+    <p>
+      A NiPlag measure of product interest based on marketplace
+      engagement.
+    </p>
+
+    <div id="plagtometer-products">
+      <div class="insights-empty">
+        Plagtometer rankings will appear here.
+      </div>
+    </div>
+  </section>
+
+  <section class="insights-section">
+    <h2>👀 Most Viewed Products</h2>
+    <div id="most-viewed-products" class="insights-empty">
+      Statistics will appear here.
+    </div>
+  </section>
+
+  <section class="insights-section">
+    <h2>🔓 Most Unlocked Products</h2>
+    <div id="most-unlocked-products" class="insights-empty">
+      Statistics will appear here.
+    </div>
+  </section>
+
+  <section class="insights-section">
+    <h2>🏷️ Popular Categories</h2>
+    <div id="popular-categories" class="insights-empty">
+      Category statistics will appear here.
+    </div>
+  </section>
+
+  <section class="insights-section">
+    <h2>💰 Best Profit Opportunities</h2>
+    <div id="profit-opportunities" class="insights-empty">
+      Product opportunities will appear here.
+    </div>
+  </section>
+
+  <section class="insights-section">
+    <h2>📉 Price Movements</h2>
+    <div id="price-movements" class="insights-empty">
+      Price movement information will appear here.
+    </div>
+  </section>
+
+  <p class="insights-period" id="insights-updated">
+    Statistics update information will appear here.
+  </p>
+
+</main>
+
+</body>
+  </html>
+  
