@@ -92,12 +92,8 @@ async function trackContactClick(productId) {
   try {
     const visitorId = getVisitorId();
 
-    const activityDate = new Date()
-      .toISOString()
-      .slice(0, 10);
-
     const activityId =
-      `contact_${productId}_${visitorId}_${activityDate}`;
+      `contact_${productId}_${crypto.randomUUID()}`;
 
     await setDoc(
       doc(db, "productActivity", activityId),
@@ -105,15 +101,15 @@ async function trackContactClick(productId) {
         productId: productId,
         visitorId: visitorId,
         eventType: "contact_click",
-        activityDate: activityDate,
+        activityDate: new Date().toISOString().slice(0, 10),
         createdAt: serverTimestamp()
       }
     );
 
   } catch (error) {
     console.warn("Contact click tracking unavailable:", error);
+    }
   }
-      }
 function money(value) {
   return "KES " + Number(value || 0).toLocaleString("en-KE");
 }
