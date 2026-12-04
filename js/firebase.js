@@ -21,7 +21,7 @@ const app = initializeApp(firebaseConfig);
 
 const appCheck = initializeAppCheck(app, {
   provider: new ReCaptchaEnterpriseProvider(
-    "YOUR_ENTERPRISE_SITE_KEY"
+    "6LdpoD4uAAAAAAMUoI-xc39XcsKXfKE44nMBr52v"
   ),
   isTokenAutoRefreshEnabled: true
 });
