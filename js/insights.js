@@ -112,12 +112,6 @@ async function loadInsights() {
     );
 
     renderProducts(
-      "plagtometer-products",
-      stats.trendingProducts,
-      { key: "points", label: "PM points" }
-    );
-
-    renderProducts(
       "most-viewed-products",
       stats.mostViewedProducts,
       { key: "views", label: "Views" }
