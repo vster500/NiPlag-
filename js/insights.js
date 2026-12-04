@@ -77,6 +77,66 @@ function renderCategories(items) {
   });
 }
 
+function renderMarketOverview(stats) {
+  const container = document.getElementById("market-overview-chart");
+  if (!container) return;
+
+  const values = [
+    { label: "Product views", value: Number(stats.totalViews || 0), color: "#2878b5" },
+    { label: "Bucket additions", value: Number(stats.totalBucketAdds || 0), color: "#c8a23c" },
+    { label: "Unlock taps", value: Number(stats.totalUnlockTaps || 0), color: "#23966b" }
+  ];
+
+  const total = values.reduce((sum, item) => sum + item.value, 0);
+  container.replaceChildren();
+
+  if (total === 0) {
+    const empty = document.createElement("p");
+    empty.className = "insights-empty";
+    empty.textContent = "No marketplace activity recorded yet.";
+    container.appendChild(empty);
+    return;
+  }
+
+  let currentAngle = 0;
+  const segments = values.map(item => {
+    const start = currentAngle;
+    currentAngle += (item.value / total) * 360;
+    return `${item.color} ${start}deg ${currentAngle}deg`;
+  });
+
+  const layout = document.createElement("div");
+  layout.className = "market-chart-layout";
+
+  const pie = document.createElement("div");
+  pie.className = "market-pie";
+  pie.style.background = `conic-gradient(${segments.join(", ")})`;
+
+  const legend = document.createElement("div");
+  legend.className = "market-chart-legend";
+
+  values.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "market-legend-item";
+
+    const dot = document.createElement("span");
+    dot.className = "market-legend-dot";
+    dot.style.backgroundColor = item.color;
+
+    const label = document.createElement("span");
+    label.textContent = item.label;
+
+    const count = document.createElement("strong");
+    count.textContent = item.value.toLocaleString("en-KE");
+
+    row.append(dot, label, count);
+    legend.appendChild(row);
+  });
+
+  layout.append(pie, legend);
+  container.appendChild(layout);
+      }
+
 async function loadInsights() {
   const updated = document.getElementById("insights-updated");
 
