@@ -20,6 +20,7 @@ import {
 
 const ADMIN_UID = "hSrcvZLpvBSAY9RguhhsbulFrnF3";
 const PRODUCTS_COLLECTION = "products";
+const PRICE_HISTORY_COLLECTION = "productPriceHistory";
 
 const form = document.getElementById("product-form");
 const imageInput = document.getElementById("product-image-file");
@@ -486,19 +487,49 @@ supplierTikTok: accessSelect.value === "free"
   try {
     const data = firestoreProduct(product);
 
-    if (editingId) {
-      await updateDoc(
-        doc(db, PRODUCTS_COLLECTION, editingId),
-        data
-      );
-    } else {
-      data.createdAt = serverTimestamp();
+ if (editingId) {
+  const existingProduct = products.find(
+    item => item.id === editingId
+  );
 
-      await addDoc(
-        collection(db, PRODUCTS_COLLECTION),
-        data
-      );
-    }
+  const oldPrice = Number(
+    existingProduct?.wholesale ?? product.wholesale
+  );
+
+  const batch = writeBatch(db);
+
+  batch.update(
+    doc(db, PRODUCTS_COLLECTION, editingId),
+    data
+  );
+
+  if (oldPrice !== product.wholesale) {
+    const historyRef = doc(
+      collection(db, PRICE_HISTORY_COLLECTION)
+    );
+
+    batch.set(historyRef, {
+      productId: editingId,
+      productName: product.name,
+      oldPrice: oldPrice,
+      newPrice: product.wholesale,
+      changeType: product.wholesale < oldPrice
+        ? "decrease"
+        : "increase",
+      changedAt: serverTimestamp()
+    });
+  }
+
+  await batch.commit();
+
+} else {
+  data.createdAt = serverTimestamp();
+
+  await addDoc(
+    collection(db, PRODUCTS_COLLECTION),
+    data
+  );
+ }
 
     await loadProducts();
 
