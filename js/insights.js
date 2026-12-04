@@ -53,6 +53,7 @@ function renderCategories(items) {
   if (!container) return;
 
   container.replaceChildren();
+  container.classList.add("category-chart");
 
   if (!items || !items.length) {
     const empty = document.createElement("p");
@@ -62,18 +63,44 @@ function renderCategories(items) {
     return;
   }
 
+  const maxPoints = Math.max(...items.map(item => Number(item.points || 0)), 1);
+
+  const colors = [
+    "#23966b",
+    "#2878b5",
+    "#c8a23c",
+    "#8b65b5",
+    "#d47745",
+    "#398f9b",
+    "#bd6680"
+  ];
+
   items.forEach((item, index) => {
-    const card = document.createElement("div");
-    card.className = "insight-card";
+    const row = document.createElement("div");
+    row.className = "category-row";
 
-    const name = document.createElement("h3");
-    name.textContent = `${index + 1}. ${item.category}`;
+    const header = document.createElement("div");
+    header.className = "category-row-header";
 
-    const points = document.createElement("strong");
-    points.textContent = `${formatNumber(item.points)} PM points`;
+    const name = document.createElement("span");
+    name.textContent = item.category || "Other";
 
-    card.append(name, points);
-    container.appendChild(card);
+    const score = document.createElement("strong");
+    score.textContent = `${formatNumber(item.points)} PM`;
+
+    header.append(name, score);
+
+    const bar = document.createElement("div");
+    bar.className = "category-bar";
+
+    const fill = document.createElement("div");
+    fill.className = "category-bar-fill";
+    fill.style.width = `${(Number(item.points || 0) / maxPoints) * 100}%`;
+    fill.style.backgroundColor = colors[index % colors.length];
+
+    bar.appendChild(fill);
+    row.append(header, bar);
+    container.appendChild(row);
   });
 }
 
