@@ -87,6 +87,33 @@ async function trackBucketAdd(productId) {
     console.warn("Bucket activity tracking unavailable:", error);
   }
 }
+// SUPPLIER CONTACT CLICK TRACKING
+async function trackContactClick(productId) {
+  try {
+    const visitorId = getVisitorId();
+
+    const activityDate = new Date()
+      .toISOString()
+      .slice(0, 10);
+
+    const activityId =
+      `contact_${productId}_${visitorId}_${activityDate}`;
+
+    await setDoc(
+      doc(db, "productActivity", activityId),
+      {
+        productId: productId,
+        visitorId: visitorId,
+        eventType: "contact_click",
+        activityDate: activityDate,
+        createdAt: serverTimestamp()
+      }
+    );
+
+  } catch (error) {
+    console.warn("Contact click tracking unavailable:", error);
+  }
+      }
 function money(value) {
   return "KES " + Number(value || 0).toLocaleString("en-KE");
 }
@@ -321,6 +348,9 @@ function displayProduct(product) {
 
   unlockButton.href =
     `unlock.html?id=${encodeURIComponent(product.id)}`;
+  unlockButton.addEventListener("click", function() {
+  trackContactClick(product.id);
+});
 
   if (product.contactAccess === "free") {
     unlockButton.textContent = "🔓 Get free supplier contact";
