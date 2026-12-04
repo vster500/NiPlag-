@@ -8,8 +8,9 @@ import {
   updateDoc,
   deleteDoc,
   doc,
-    serverTimestamp,
-  writeBatch
+      serverTimestamp,
+  writeBatch,
+  setDoc
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
 import {
@@ -185,6 +186,166 @@ ${urls.map(url => `  <url>
   if (status) {
     status.textContent =
       `Generated sitemap with ${published.length} published products. Upload this sitemap.xml to the root of your GitHub repository, replacing the old one.`;
+  }
+}
+
+async function generateInsights() {
+  const statusElement = document.getElementById("insights-generation-status");
+
+  try {
+    if (statusElement) {
+      statusElement.textContent = "Calculating marketplace activity...";
+    }
+
+    const publishedProducts = products.filter(
+      product => product.status === "published"
+    );
+
+    const productMap = new Map(
+      publishedProducts.map(product => [product.id, product])
+    );
+
+    const activitySnapshot = await getDocs(
+      collection(db, "productActivity")
+    );
+
+    const now = Date.now();
+
+    function calculateWindow(days) {
+      const cutoff = now - days * 24 * 60 * 60 * 1000;
+
+      const productStats = new Map();
+      const categoryStats = new Map();
+
+      let totalViews = 0;
+      let totalBucketAdds = 0;
+      let totalUnlockTaps = 0;
+      let totalPoints = 0;
+
+      publishedProducts.forEach(product => {
+        productStats.set(product.id, {
+          productId: product.id,
+          name: product.name,
+          category: product.category || "Other",
+          views: 0,
+          bucketAdds: 0,
+          unlockTaps: 0,
+          points: 0
+        });
+      });
+
+      activitySnapshot.forEach(activityDoc => {
+        const activity = activityDoc.data();
+        const product = productMap.get(activity.productId);
+
+        if (!product) return;
+
+        const activityTime = activity.createdAt?.toMillis
+          ? activity.createdAt.toMillis()
+          : Date.parse(activity.activityDate || "");
+
+        if (!activityTime || activityTime < cutoff) return;
+
+        const stats = productStats.get(activity.productId);
+        const category = product.category || "Other";
+
+        if (!categoryStats.has(category)) {
+          categoryStats.set(category, {
+            category,
+            views: 0,
+            bucketAdds: 0,
+            unlockTaps: 0,
+            points: 0
+          });
+        }
+
+        const categoryData = categoryStats.get(category);
+
+        if (activity.eventType === "view") {
+          stats.views++;
+          categoryData.views++;
+          totalViews++;
+          stats.points += 1;
+          categoryData.points += 1;
+          totalPoints += 1;
+        }
+
+        if (activity.eventType === "bucket_add") {
+          stats.bucketAdds++;
+          categoryData.bucketAdds++;
+          totalBucketAdds++;
+          stats.points += 3;
+          categoryData.points += 3;
+          totalPoints += 3;
+        }
+
+        if (activity.eventType === "contact_click") {
+          stats.unlockTaps++;
+          categoryData.unlockTaps++;
+          totalUnlockTaps++;
+          stats.points += 10;
+          categoryData.points += 10;
+          totalPoints += 10;
+        }
+      });
+
+      const allProducts = Array.from(productStats.values());
+      const allCategories = Array.from(categoryStats.values());
+
+      const byPoints = [...allProducts]
+        .filter(item => item.points > 0)
+        .sort((a, b) => b.points - a.points)
+        .slice(0, 10);
+
+      const byViews = [...allProducts]
+        .filter(item => item.views > 0)
+        .sort((a, b) => b.views - a.views)
+        .slice(0, 10);
+
+      const byUnlocks = [...allProducts]
+        .filter(item => item.unlockTaps > 0)
+        .sort((a, b) => b.unlockTaps - a.unlockTaps)
+        .slice(0, 10);
+
+      const popularCategories = allCategories
+        .filter(item => item.points > 0)
+        .sort((a, b) => b.points - a.points)
+        .slice(0, 10);
+
+      return {
+        totalViews,
+        totalBucketAdds,
+        totalUnlockTaps,
+        totalPoints,
+        trendingCount: byPoints.length,
+        trendingProducts: byPoints,
+        mostViewedProducts: byViews,
+        mostUnlockedProducts: byUnlocks,
+        popularCategories
+      };
+    }
+
+    const stats7d = calculateWindow(7);
+    const stats30d = calculateWindow(30);
+
+    await setDoc(doc(db, "insightsStats", "overview"), {
+      generatedAt: serverTimestamp(),
+      window7d: stats7d,
+      window30d: stats30d
+    });
+
+    if (statusElement) {
+      statusElement.textContent =
+        "Insights generated successfully. The public page can now display the updated statistics.";
+    }
+
+  } catch (error) {
+    console.error("Insights generation failed:", error);
+
+    if (statusElement) {
+      statusElement.textContent =
+        "Could not generate insights. Check the console and Firestore permissions.";
+    }
   }
 }
 
@@ -674,7 +835,12 @@ async function startAdminProducts() {
 if (sitemapButton) {
   sitemapButton.addEventListener("click", generateProductSitemap);
   }
-
+    
+const insightsButton = document.getElementById("generate-insights");
+if (insightsButton) {
+  insightsButton.addEventListener("click", generateInsights);
+                                 }
+    
   } catch (error) {
     console.error(error);
     setStatus(error.message);
