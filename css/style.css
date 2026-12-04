@@ -3408,4 +3408,38 @@ main > a.btn[href*="wa.me/254754058116"] {
 .deal-view-button:hover {
   background: #1b4939;
   }
-  
+  /* DISCOVERY SECTION COLOURS */
+
+.trending-frame {
+  background: #102b24;
+  border-color: #315b49;
+}
+
+.trending-frame .section-title {
+  color: #ffffff;
+}
+
+.trending-frame > p.muted {
+  color: #d2ded8;
+}
+
+.home-latest-section {
+  background: #eff6ed;
+  border-color: #d5e5d1;
+}
+
+.price-drops-frame {
+  background: #fff5e9;
+  border-color: #f1dcc1;
+}
+
+.profit-frame {
+  background: #edf5ff;
+  border-color: #d3e3f5;
+}
+
+/* REMOVE DOUBLE BACKGROUND INSIDE TRENDING */
+#home-trending {
+  background: transparent;
+  border: none;
+  }
