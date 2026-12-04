@@ -179,6 +179,8 @@ async function loadInsights() {
 
     const data = snapshot.data();
     const stats = data.window7d || {};
+    
+    renderMarketOverview(stats);
 
     document.getElementById("total-views").textContent =
       formatNumber(stats.totalViews);
