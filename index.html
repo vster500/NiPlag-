@@ -494,6 +494,56 @@ main > section h1 {
   -webkit-text-stroke: 0.6px #c8f169;
   paint-order: stroke fill;
   }
+    /* HOMEPAGE DISCOVERY SECTIONS */
+.home-horizontal-products {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.home-horizontal-products > * {
+  flex: 0 0 165px;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.home-horizontal-products::-webkit-scrollbar {
+  height: 4px;
+}
+
+.home-horizontal-products::-webkit-scrollbar-thumb {
+  background: #c8f169;
+  border-radius: 10px;
+}
+
+.ready-buckets-preview {
+  background: #102b24;
+  color: #fff;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.ready-buckets-preview .section-title {
+  color: #fff;
+}
+
+.ready-buckets-preview .muted {
+  color: #d2ded8;
+}
+
+.ready-bucket-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(200,241,105,0.35);
+  color: #e9f5dc;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+    }
   </style>
 </head>
 
@@ -590,27 +640,88 @@ main > section h1 {
       </a>
     </section>
 
-    <!-- RECENT PRODUCTS -->
-    <section style="margin-bottom:30px;">
-      <h2 class="section-title">Explore products</h2>
-<p class="muted">
-  Discover a changing selection of wholesale products on NiPlag.
-</p>
+    <!-- TRENDING NOW -->
+<section class="home-discovery-section" style="margin-bottom:30px;">
+  <h2 class="section-title">Trending Now 🔥</h2>
+  <p class="muted">
+    Products gaining attention from buyers across NiPlag.
+  </p>
 
-      <p id="latest-products-status"
-   style="font-size:11px; color:#888; margin:0 0 7px;">
-  Checking for latest products...
-</p>
-
-<div id="home-products" class="product-grid">
-  <div class="notice">
-    Loading wholesale products...
+  <div id="home-trending" class="home-horizontal-products">
+    <div class="notice">Collecting buyer activity...</div>
   </div>
-</div>
+</section>
 
-      <a class="btn" href="search.html" style="margin-top:15px;">
-        Browse all products
-      </a>
+<!-- LATEST PRODUCTS -->
+<section style="margin-bottom:30px;">
+  <h2 class="section-title">Latest Products</h2>
+  <p class="muted">
+    Recently published wholesale products.
+  </p>
+
+  <p id="latest-products-status"
+     style="font-size:11px; color:#888; margin:0 0 7px;">
+    Checking for latest products...
+  </p>
+
+  <div id="home-products" class="product-grid">
+    <div class="notice">
+      Loading wholesale products...
+    </div>
+  </div>
+
+  <a class="btn" href="search.html" style="margin-top:15px;">
+    Browse all products
+  </a>
+</section>
+
+<!-- PRICE DROPS -->
+<section class="home-discovery-section" style="margin-bottom:30px;">
+  <h2 class="section-title">Price Drops 📉</h2>
+  <p class="muted">
+    Wholesale products whose prices have recently reduced.
+  </p>
+
+  <div id="home-price-drops" class="home-horizontal-products">
+    <div class="notice">Checking for price drops...</div>
+  </div>
+</section>
+
+<!-- BEST PROFIT OPPORTUNITIES -->
+<section class="home-discovery-section" style="margin-bottom:30px;">
+  <h2 class="section-title">Best Profit Opportunities 💰</h2>
+  <p class="muted">
+    Discover products with attractive wholesale-to-retail margins.
+  </p>
+
+  <div id="home-profit-opportunities" class="home-horizontal-products">
+    <div class="notice">Calculating profit opportunities...</div>
+  </div>
+</section>
+
+<!-- READY BUCKETS PREVIEW -->
+<section class="ready-buckets-preview" style="margin-bottom:30px;">
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <h2 class="section-title" style="margin:0;">
+      Ready Buckets 🧺
+    </h2>
+    <span style="font-size:10px; font-weight:bold; background:#e8f0df; color:#31552a; padding:4px 8px; border-radius:20px;">
+      COMING SOON
+    </span>
+  </div>
+
+  <p class="muted">
+    Curated wholesale shopping packages. Choose a bucket, customise it and explore business opportunities.
+  </p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:12px;">
+    <span class="ready-bucket-tag">Fashion</span>
+    <span class="ready-bucket-tag">Beauty</span>
+    <span class="ready-bucket-tag">Electronics</span>
+    <span class="ready-bucket-tag">Home & Living</span>
+    <span class="ready-bucket-tag">Building</span>
+    <span class="ready-bucket-tag">Comrade Buckets</span>
+  </div>
     </section>
 
     <!-- BUYING OPTIONS -->
