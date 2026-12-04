@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,38 +11,77 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    .insights-container {
-      width: min(1120px, 94%);
-      margin: 24px auto 55px;
+    :root {
+      --ink: #17372d;
+      --ink-soft: #69766e;
+      --muted: #77837b;
+      --line: #e3e9e4;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 1px 2px rgba(16,43,36,.04), 0 6px 20px rgba(16,43,36,.05);
+      --shadow-hover: 0 2px 4px rgba(16,43,36,.05), 0 12px 28px rgba(16,43,36,.09);
     }
 
+    * { box-sizing: border-box; }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    .insights-container {
+      width: min(1080px, 92%);
+      margin: 28px auto 64px;
+    }
+
+    /* HERO */
     .insights-hero {
       background: linear-gradient(120deg, #102b24, #1d4939);
-      color: white;
-      padding: 28px 22px;
-      border-radius: 18px;
-      margin-bottom: 20px;
+      color: #fff;
+      padding: 40px 32px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 10px 30px rgba(16,43,36,.18);
+    }
+
+    .insights-hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,241,105,.16), transparent 70%);
+      pointer-events: none;
     }
 
     .insights-hero h1 {
-      font-size: clamp(25px, 5vw, 36px);
-      margin: 8px 0;
+      font-size: clamp(26px, 5vw, 38px);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      margin: 10px 0;
+      color: #ffffff !important;
     }
 
     .insights-hero p {
       color: #d0e0d7;
-      max-width: 600px;
-      line-height: 1.6;
-      margin-bottom: 0;
+      max-width: 560px;
+      line-height: 1.65;
+      margin: 0;
+      font-size: 15px;
     }
 
+    .insights-hero p.insights-kicker,
     .insights-kicker {
       color: #c8f169 !important;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      margin: 0;
     }
 
     .insights-period {
@@ -52,386 +90,360 @@
       margin-top: 8px;
     }
 
+    /* SECTIONS */
     .insights-section {
       background: #fff;
-      border: 1px solid #e3e9e4;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 17px;
-      box-shadow: 0 3px 12px rgba(16,43,36,.035);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
     }
 
     .insights-section h2 {
-      font-size: 18px;
-      color: #17372d;
-      margin: 0 0 5px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      margin: 0 0 4px;
     }
 
     .section-description {
-      color: #77837b;
-      font-size: 12px;
-      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin: 0 0 20px;
     }
 
+    /* OVERVIEW CARDS */
     .insights-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 11px;
+      gap: 12px;
     }
 
     .insight-card {
       background: #fff;
       border: 1px solid #e2e8e3;
       border-left: 4px solid #4b8b70;
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: var(--radius-md);
+      padding: 16px;
       min-width: 0;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .insight-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
     }
 
     .insight-card strong {
       display: block;
-      font-size: 25px;
-      margin-top: 7px;
-      color: #17372d;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 8px;
+      color: var(--ink);
     }
 
     .insight-card span {
-      color: #69766e;
-      font-size: 12px;
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
     }
 
-    .insights-grid .insight-card:nth-child(1) {
-      background: #edf5ff;
-      border-color: #d9e8fb;
-      border-left-color: #397dc5;
-    }
+    .insights-grid .insight-card:nth-child(1) { background: #edf5ff; border-color: #d9e8fb; border-left-color: #397dc5; }
+    .insights-grid .insight-card:nth-child(2) { background: #eff8f1; border-color: #d9ebdd; border-left-color: #42915e; }
+    .insights-grid .insight-card:nth-child(3) { background: #fff5e9; border-color: #f2e2cd; border-left-color: #d18a32; }
+    .insights-grid .insight-card:nth-child(4) { background: #f5effc; border-color: #e6daf4; border-left-color: #9062bf; }
 
-    .insights-grid .insight-card:nth-child(2) {
-      background: #eff8f1;
-      border-color: #d9ebdd;
-      border-left-color: #42915e;
-    }
-
-    .insights-grid .insight-card:nth-child(3) {
-      background: #fff5e9;
-      border-color: #f2e2cd;
-      border-left-color: #d18a32;
-    }
-
-    .insights-grid .insight-card:nth-child(4) {
-      background: #f5effc;
-      border-color: #e6daf4;
-      border-left-color: #9062bf;
-    }
-
+    /* PRODUCT LISTS */
     #trending-products,
     #plagtometer-products,
     #most-viewed-products,
     #most-unlocked-products,
     #popular-categories {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    #trending-products .insight-card {
-      border-left-color: #d28b32;
-      background: #fffaf1;
-    }
-
-    #most-viewed-products .insight-card {
-      border-left-color: #397dc5;
-      background: #f3f8ff;
-    }
-
-    #most-unlocked-products .insight-card {
-      border-left-color: #31916a;
-      background: #f0f9f4;
-    }
+    #trending-products .insight-card { border-left-color: #d28b32; background: #fffaf1; }
+    #most-viewed-products .insight-card { border-left-color: #397dc5; background: #f3f8ff; }
+    #most-unlocked-products .insight-card { border-left-color: #31916a; background: #f0f9f4; }
+    #popular-categories .insight-card { border-left-color: #218d91; background: #eff9f9; }
 
     #plagtometer-products .pm-card {
       background: #f5f0fc;
       color: #392451;
       border: 1px solid #e7daf6;
       border-left: 4px solid #9162bd;
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: var(--radius-md);
+      padding: 16px;
       margin: 0;
     }
 
-    .pm-card h3 {
-      margin: 0 0 5px;
-      font-size: 14px;
-    }
-
-    .pm-card p {
-      color: #766887;
-      font-size: 11px;
-      margin: 0 0 7px;
-    }
-
-    .pm-card strong {
-      color: #7445a0;
-      font-size: 20px;
-    }
-
-    #popular-categories .insight-card {
-      border-left-color: #218d91;
-      background: #eff9f9;
-    }
+    .pm-card h3 { margin: 0 0 5px; font-size: 14px; }
+    .pm-card p { color: #766887; font-size: 11px; margin: 0 0 7px; }
+    .pm-card strong { color: #7445a0; font-size: 20px; }
 
     .insight-card h3 {
       font-size: 14px;
+      font-weight: 650;
+      line-height: 1.4;
       margin: 0 0 6px;
       color: #263b32;
     }
 
     .insight-card p {
-      font-size: 11px;
+      font-size: 11.5px;
+      line-height: 1.5;
       color: #7b877f;
-      margin: 0 0 7px;
+      margin: 0 0 8px;
     }
 
-    .insight-card strong {
+    #trending-products .insight-card strong,
+    #most-viewed-products .insight-card strong,
+    #most-unlocked-products .insight-card strong,
+    #popular-categories .insight-card strong {
       font-size: 17px;
+      margin-top: 4px;
     }
 
     .insights-empty {
       background: #f6f8f6;
-      padding: 20px;
-      border-radius: 10px;
+      padding: 28px 20px;
+      border-radius: var(--radius-md);
       text-align: center;
-      color: #77837b;
+      color: var(--muted);
       font-size: 13px;
       grid-column: 1 / -1;
     }
 
-    .category-chart {
+    .insights-product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .insights-product-grid .insight-card {
+      min-width: 0;
+      padding: 16px;
+      border-top: 3px solid #c8f169;
+    }
+
+    .insights-product-grid h3 { font-size: 15px; line-height: 1.4; margin: 0 0 8px; }
+    .insights-product-grid p { font-size: 12px; color: #68756d; }
+    .insights-product-grid strong { display: block; margin-top: 10px; color: #102b24; font-size: 18px; }
+
+    /* CHARTS */
+    .insights-chart-card {
+      background: #fff;
+      border: 1px solid #e2e8e2;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-top: 18px;
+    }
+
+    .insights-chart-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .market-chart-layout {
       display: flex;
-      flex-direction: column;
-      gap: 17px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .market-pie {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .market-chart-legend { display: grid; gap: 12px; min-width: 190px; }
+
+    .market-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .market-legend-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+
+    .market-legend-item strong {
+      margin-left: auto;
+      padding-left: 12px;
+      color: #102b24;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .category-chart { display: grid; gap: 18px; }
+    .category-row { display: grid; gap: 7px; }
+
+    .category-row-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #354b40;
+    }
+
+    .category-bar {
+      height: 10px;
+      background: #e8eee8;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .category-bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      min-width: 3px;
+      transition: width .6s ease;
     }
 
     .category-chart-row {
       display: grid;
       grid-template-columns: minmax(90px, 125px) 1fr 42px;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .category-chart-name {
-      color: #354b40;
-      font-size: 12px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
+    .category-chart-name { color: #354b40; font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+    .category-chart-track { height: 10px; background: #edf1ee; border-radius: 20px; overflow: hidden; }
+    .category-chart-fill { height: 100%; width: 0; border-radius: 20px; transition: width .6s ease; }
+    .category-chart-value { font-size: 12px; color: #263c32; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 
-    .category-chart-track {
-      height: 12px;
-      background: #edf1ee;
-      border-radius: 20px;
-      overflow: hidden;
-    }
+    .chart-caption { font-size: 11.5px; color: #7b877f; margin: 20px 0 0; }
 
-    .category-chart-fill {
-      height: 100%;
-      width: 0;
-      border-radius: 20px;
-      transition: width .5s ease;
-    }
-
-    .category-chart-value {
-      font-size: 12px;
-      color: #263c32;
-      font-weight: 800;
-      text-align: right;
-    }
-
-    .chart-caption {
-      font-size: 11px;
-      color: #7b877f;
-      margin-top: 16px;
-    }
-
+    /* COMING SOON */
     #profit-opportunities,
     #price-movements {
       background: #f6f8f6;
-      border-radius: 10px;
-      padding: 18px;
-      color: #77837b;
+      border-radius: var(--radius-md);
+      padding: 28px 18px;
+      color: var(--muted);
       font-size: 13px;
       text-align: center;
+      margin-top: 14px;
     }
 
-    .insights-footer {
-      text-align: center;
-      padding: 12px 5px;
-    }
+    .insights-footer { text-align: center; padding: 14px 5px; }
 
+    /* RESPONSIVE */
     @media (min-width: 700px) {
-      .insights-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+      .insights-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
       #trending-products,
-      #plagtometer-products,
       #most-viewed-products,
-      #most-unlocked-products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      #most-unlocked-products,
+      .insights-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+
+      #plagtometer-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 390px) {
-      .category-chart-row {
-        grid-template-columns: 85px 1fr 35px;
-        gap: 7px;
-      }
-
-      .insights-section {
-        padding: 14px;
-      }
+      .insights-hero { padding: 30px 22px; }
+      .insights-section { padding: 18px; }
+      .category-chart-row { grid-template-columns: 85px 1fr 35px; gap: 8px; }
     }
-    .insights-product-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+    .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.insights-product-grid .insight-card {
-  min-width: 0;
-  padding: 14px;
-  border-top: 3px solid #c8f169;
+.overview-chart-card {
+  margin-top: 0;
+  padding: 28px 22px;
+  background: linear-gradient(180deg, #fbfdfb, #fff);
 }
 
-.insights-product-grid h3 {
-  font-size: 15px;
-  line-height: 1.4;
-  margin: 0 0 8px;
-}
-
-.insights-product-grid p {
-  font-size: 12px;
-  color: #68756d;
-}
-
-.insights-product-grid strong {
-  display: block;
-  margin-top: 10px;
-  color: #102b24;
-  font-size: 18px;
-}
-
-@media (min-width: 700px) {
-  .insights-product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.insights-chart-card {
-  background: white;
-  border: 1px solid #e2e8e2;
-  border-radius: 12px;
-  padding: 18px;
-  margin-top: 16px;
-}
-
-.insights-chart-card h3 {
+.overview-chart-card h3 {
+  text-align: center;
   font-size: 16px;
-  margin: 0 0 18px;
+  margin-bottom: 24px;
 }
 
 .market-chart-layout {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 24px;
+  gap: 36px;
 }
 
 .market-pie {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  flex-shrink: 0;
+  width: 210px;
+  height: 210px;
+  box-shadow: 0 10px 28px rgba(16,43,36,.14), 0 0 0 6px #fff, 0 0 0 7px #e3e9e4;
 }
 
 .market-chart-legend {
-  display: grid;
-  gap: 12px;
+  gap: 10px;
+  min-width: 240px;
+  width: 100%;
+  max-width: 320px;
 }
 
 .market-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 9px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  border-left-width: 5px;
   font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.market-legend-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  flex-shrink: 0;
+.market-legend-item:hover {
+  transform: translateX(3px);
+  box-shadow: 0 8px 20px rgba(16,43,36,.09);
 }
 
 .market-legend-item strong {
-  margin-left: auto;
-  padding-left: 12px;
-  color: #102b24;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
 }
 
-.category-chart {
-  display: grid;
-  gap: 16px;
-}
+.market-legend-item:nth-child(1) { background: #edf5ff; border-color: #d9e8fb; border-left-color: #397dc5; color: #1f4f82; }
+.market-legend-item:nth-child(2) { background: #eff8f1; border-color: #d9ebdd; border-left-color: #42915e; color: #26603b; }
+.market-legend-item:nth-child(3) { background: #fff5e9; border-color: #f2e2cd; border-left-color: #d18a32; color: #8a5614; }
+.market-legend-item:nth-child(4) { background: #f5effc; border-color: #e6daf4; border-left-color: #9062bf; color: #5c3a85; }
 
-.category-row {
-  display: grid;
-  gap: 6px;
-}
+.market-legend-item:nth-child(1) strong { color: #1f4f82; }
+.market-legend-item:nth-child(2) strong { color: #26603b; }
+.market-legend-item:nth-child(3) strong { color: #8a5614; }
+.market-legend-item:nth-child(4) strong { color: #5c3a85; }
 
-.category-row-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.category-bar {
-  height: 11px;
-  background: #e8eee8;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.category-bar-fill {
-  height: 100%;
-  border-radius: 20px;
-  min-width: 3px;
-      }
-    /* FIX INSIGHTS HERO HEADING */
-.insights-hero h1 {
-  color: #ffffff !important;
-}
-
-/* PRODUCT GRIDS */
-#trending-products,
-#most-viewed-products,
-#most-unlocked-products {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-/* DESKTOP PRODUCT GRIDS */
-@media (min-width: 700px) {
-  #trending-products,
-  #most-viewed-products,
-  #most-unlocked-products {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.market-legend-item .market-legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
   }
-          }
   </style>
 </head>
 
@@ -449,38 +461,6 @@
     <p>Discover products gaining attention and categories attracting buyer interest.</p>
   </section>
 
-  <section class="insights-section">
-    <h2>Marketplace Overview</h2>
-    <p class="section-description">Marketplace activity · Last 7 days</p>
-
-      
-      <div class="insight-card">
-        <span>Product Views</span>
-        <strong id="total-views">—</strong>
-      </div>
-
-      <div class="insight-card">
-        <span>Bucket Adds</span>
-        <strong id="total-bucket-adds">—</strong>
-      </div>
-
-      <div class="insight-card">
-        <span>Unlock Taps</span>
-        <strong id="total-unlocks">—</strong>
-      </div>
-
-      <div class="insight-card">
-        <span>Trending Products</span>
-        <strong id="trending-count">—</strong>
-      </div>
-
-    </div>
-        <div class="insights-chart-card">
-      <h3>Marketplace Activity Mix</h3>
-      <div id="market-overview-chart"></div>
-        </div>
-    
-  </section>
 
   <section class="insights-section">
     <h2>📊 Category Performance</h2>
@@ -495,43 +475,33 @@
 
   <section class="insights-section">
     <h2>🏆 Top Products</h2>
-<p class="section-description">Highest-ranked products by PM</p>
+    <p class="section-description">Highest-ranked products by PM</p>
 
-    <div id="trending-products" class="insights-empty">
-      Loading trends...
-    </div>
+    <div id="trending-products" class="insights-empty">Loading trends...</div>
   </section>
 
   <section class="insights-section">
     <h2>👀 Most Viewed</h2>
     <p class="section-description">Products receiving the most views</p>
 
-    <div id="most-viewed-products" class="insights-empty">
-      Loading products...
-    </div>
+    <div id="most-viewed-products" class="insights-empty">Loading products...</div>
   </section>
 
   <section class="insights-section">
     <h2>🔓 Most Unlocked</h2>
     <p class="section-description">Products receiving the most unlock taps</p>
 
-    <div id="most-unlocked-products" class="insights-empty">
-      Loading products...
-    </div>
+    <div id="most-unlocked-products" class="insights-empty">Loading products...</div>
   </section>
 
   <section class="insights-section">
     <h2>💰 Best Profit Opportunities</h2>
-    <div id="profit-opportunities">
-      Profit opportunities coming soon.
-    </div>
+    <div id="profit-opportunities">Profit opportunities coming soon.</div>
   </section>
 
   <section class="insights-section">
     <h2>📉 Price Movements</h2>
-    <div id="price-movements">
-      Price movement analysis coming soon.
-    </div>
+    <div id="price-movements">Price movement analysis coming soon.</div>
   </section>
 
   <div class="insights-footer">
@@ -545,5 +515,4 @@
 <script type="module" src="js/insights.js"></script>
 
 </body>
-  </html>
-        
+    </html>
