@@ -15,6 +15,7 @@ function renderProducts(containerId, items, metric) {
   if (!container) return;
 
   container.replaceChildren();
+  container.classList.add("insights-product-grid");
 
   if (!items || !items.length) {
     const empty = document.createElement("p");
@@ -26,18 +27,21 @@ function renderProducts(containerId, items, metric) {
 
   items.forEach((item, index) => {
     const card = document.createElement("div");
-    card.className = containerId === "plagtometer-products"
-      ? "pm-card"
-      : "insight-card";
+    card.className = "insight-card";
 
     const name = document.createElement("h3");
-    name.textContent = `${index + 1}. ${item.name || item.category || "Unnamed"}`;
+    name.textContent = `${index + 1}. ${item.name || "Unnamed product"}`;
 
     const category = document.createElement("p");
     category.textContent = item.category || "";
 
     const score = document.createElement("strong");
-    score.textContent = `${metric.label}: ${formatNumber(item[metric.key])}`;
+
+    if (metric.key === "points") {
+      score.textContent = `${formatNumber(item.points)} PM`;
+    } else {
+      score.textContent = `${metric.label}: ${formatNumber(item[metric.key])}`;
+    }
 
     card.append(name, category, score);
     container.appendChild(card);
