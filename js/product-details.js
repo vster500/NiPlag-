@@ -60,7 +60,33 @@ async function trackProductView(productId) {
     console.warn("Product view tracking unavailable:", error);
   }
 }
+// BUCKET ADDITION TRACKING
+async function trackBucketAdd(productId) {
+  try {
+    const visitorId = getVisitorId();
 
+    const activityDate = new Date()
+      .toISOString()
+      .slice(0, 10);
+
+    const activityId =
+      `bucket_${productId}_${visitorId}_${activityDate}`;
+
+    await setDoc(
+      doc(db, "productActivity", activityId),
+      {
+        productId: productId,
+        visitorId: visitorId,
+        eventType: "bucket_add",
+        activityDate: activityDate,
+        createdAt: serverTimestamp()
+      }
+    );
+
+  } catch (error) {
+    console.warn("Bucket activity tracking unavailable:", error);
+  }
+}
 function money(value) {
   return "KES " + Number(value || 0).toLocaleString("en-KE");
 }
@@ -361,6 +387,7 @@ if (!saved) {
   alert("Could not save this product to your Bucket. Please try again.");
   return;
 }
+    trackBucketAdd(product.id);
 
     addButton.textContent = "✓ Added to bucket";
 
