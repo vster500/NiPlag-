@@ -1,0 +1,148 @@
+
+import { db } from "./firebase.js";
+
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString("en-KE");
+}
+
+function renderProducts(containerId, items, metric) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!items || !items.length) {
+    const empty = document.createElement("p");
+    empty.className = "insights-empty";
+    empty.textContent = "Not enough activity yet.";
+    container.appendChild(empty);
+    return;
+  }
+
+  items.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = containerId === "plagtometer-products"
+      ? "pm-card"
+      : "insight-card";
+
+    const name = document.createElement("h3");
+    name.textContent = `${index + 1}. ${item.name || item.category || "Unnamed"}`;
+
+    const category = document.createElement("p");
+    category.textContent = item.category || "";
+
+    const score = document.createElement("strong");
+    score.textContent = `${metric.label}: ${formatNumber(item[metric.key])}`;
+
+    card.append(name, category, score);
+    container.appendChild(card);
+  });
+}
+
+function renderCategories(items) {
+  const container = document.getElementById("popular-categories");
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!items || !items.length) {
+    const empty = document.createElement("p");
+    empty.className = "insights-empty";
+    empty.textContent = "Category activity will appear here.";
+    container.appendChild(empty);
+    return;
+  }
+
+  items.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "insight-card";
+
+    const name = document.createElement("h3");
+    name.textContent = `${index + 1}. ${item.category}`;
+
+    const points = document.createElement("strong");
+    points.textContent = `${formatNumber(item.points)} PM points`;
+
+    card.append(name, points);
+    container.appendChild(card);
+  });
+}
+
+async function loadInsights() {
+  const updated = document.getElementById("insights-updated");
+
+  try {
+    const snapshot = await getDoc(
+      doc(db, "insightsStats", "overview")
+    );
+
+    if (!snapshot.exists()) {
+      if (updated) updated.textContent = "Insights have not been generated yet.";
+      return;
+    }
+
+    const data = snapshot.data();
+    const stats = data.window7d || {};
+
+    document.getElementById("total-views").textContent =
+      formatNumber(stats.totalViews);
+
+    document.getElementById("total-bucket-adds").textContent =
+      formatNumber(stats.totalBucketAdds);
+
+    document.getElementById("total-unlocks").textContent =
+      formatNumber(stats.totalUnlockTaps);
+
+    document.getElementById("trending-count").textContent =
+      formatNumber(stats.trendingCount);
+
+    renderProducts(
+      "trending-products",
+      stats.trendingProducts,
+      { key: "points", label: "PM points" }
+    );
+
+    renderProducts(
+      "plagtometer-products",
+      stats.trendingProducts,
+      { key: "points", label: "PM points" }
+    );
+
+    renderProducts(
+      "most-viewed-products",
+      stats.mostViewedProducts,
+      { key: "views", label: "Views" }
+    );
+
+    renderProducts(
+      "most-unlocked-products",
+      stats.mostUnlockedProducts,
+      { key: "unlockTaps", label: "Unlock taps" }
+    );
+
+    renderCategories(stats.popularCategories);
+
+    if (updated) {
+      const date = data.generatedAt?.toDate
+        ? data.generatedAt.toDate().toLocaleString("en-KE")
+        : "Recently";
+
+      updated.textContent = `Last updated: ${date} · Showing the last 7 days`;
+    }
+
+  } catch (error) {
+    console.error("Could not load NiPlag Insights:", error);
+
+    if (updated) {
+      updated.textContent = "Unable to load insights. Please try again later.";
+    }
+  }
+}
+
+loadInsights();
+    
