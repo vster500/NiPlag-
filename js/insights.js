@@ -49,7 +49,7 @@ function renderProducts(containerId, items, metric) {
 }
 
 function renderCategories(items) {
-  const container = document.getElementById("popular-categories");
+  const container = document.getElementById("category-chart");
   if (!container) return;
 
   container.replaceChildren();
