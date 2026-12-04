@@ -41,8 +41,11 @@ async function trackProductView(productId) {
       .toISOString()
       .slice(0, 10);
 
-    const activityId =
-      `view_${productId}_${visitorId}_${activityDate}`;
+    const eventId = crypto.randomUUID
+  ? crypto.randomUUID()
+  : `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+
+const activityId = `contact_${productId}_${eventId}`;
 
     await setDoc(
       doc(db, "productActivity", activityId),
