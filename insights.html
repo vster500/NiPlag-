@@ -6,83 +6,289 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b24">
   <meta name="description" content="Explore NiPlag marketplace insights, trending wholesale products and the Plagtometer.">
-  <title>NiPlag Insights | Marketplace Trends</title>
+
+  <title>NiPlag Insights | Marketplace Analytics</title>
+
   <link rel="stylesheet" href="css/style.css">
 
   <style>
     .insights-container {
-      width: min(1100px, 94%);
-      margin: 25px auto 50px;
+      width: min(1120px, 94%);
+      margin: 24px auto 55px;
     }
 
     .insights-hero {
-      background: #102b24;
+      background: linear-gradient(120deg, #102b24, #1d4939);
       color: white;
-      padding: 28px 20px;
-      border-radius: 16px;
-      margin-bottom: 22px;
+      padding: 28px 22px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .insights-hero h1 {
+      font-size: clamp(25px, 5vw, 36px);
+      margin: 8px 0;
     }
 
     .insights-hero p {
-      color: #d2ded8;
+      color: #d0e0d7;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .insights-kicker {
+      color: #c8f169 !important;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+    }
+
+    .insights-period {
+      color: #738078;
+      font-size: 12px;
+      margin-top: 8px;
     }
 
     .insights-section {
-      background: #f4f7f3;
-      border: 1px solid #dce7dc;
-      border-radius: 14px;
+      background: #fff;
+      border: 1px solid #e3e9e4;
+      border-radius: 16px;
       padding: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 17px;
+      box-shadow: 0 3px 12px rgba(16,43,36,.035);
+    }
+
+    .insights-section h2 {
+      font-size: 18px;
+      color: #17372d;
+      margin: 0 0 5px;
+    }
+
+    .section-description {
+      color: #77837b;
+      font-size: 12px;
+      margin: 0 0 16px;
     }
 
     .insights-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
     }
 
     .insight-card {
-      background: white;
-      padding: 16px;
+      background: #fff;
+      border: 1px solid #e2e8e3;
+      border-left: 4px solid #4b8b70;
       border-radius: 12px;
-      border: 1px solid #e2e8e2;
+      padding: 14px;
+      min-width: 0;
     }
 
     .insight-card strong {
       display: block;
       font-size: 25px;
-      margin-top: 8px;
-      color: #102b24;
+      margin-top: 7px;
+      color: #17372d;
     }
 
-    .pm-card {
-      background: #102b24;
-      color: white;
-      border-radius: 14px;
-      padding: 20px;
-      margin-top: 14px;
+    .insight-card span {
+      color: #69766e;
+      font-size: 12px;
+    }
+
+    .insights-grid .insight-card:nth-child(1) {
+      background: #edf5ff;
+      border-color: #d9e8fb;
+      border-left-color: #397dc5;
+    }
+
+    .insights-grid .insight-card:nth-child(2) {
+      background: #eff8f1;
+      border-color: #d9ebdd;
+      border-left-color: #42915e;
+    }
+
+    .insights-grid .insight-card:nth-child(3) {
+      background: #fff5e9;
+      border-color: #f2e2cd;
+      border-left-color: #d18a32;
+    }
+
+    .insights-grid .insight-card:nth-child(4) {
+      background: #f5effc;
+      border-color: #e6daf4;
+      border-left-color: #9062bf;
+    }
+
+    #trending-products,
+    #plagtometer-products,
+    #most-viewed-products,
+    #most-unlocked-products,
+    #popular-categories {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    #trending-products .insight-card {
+      border-left-color: #d28b32;
+      background: #fffaf1;
+    }
+
+    #most-viewed-products .insight-card {
+      border-left-color: #397dc5;
+      background: #f3f8ff;
+    }
+
+    #most-unlocked-products .insight-card {
+      border-left-color: #31916a;
+      background: #f0f9f4;
+    }
+
+    #plagtometer-products .pm-card {
+      background: #f5f0fc;
+      color: #392451;
+      border: 1px solid #e7daf6;
+      border-left: 4px solid #9162bd;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 0;
+    }
+
+    .pm-card h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
     }
 
     .pm-card p {
-      color: #d2ded8;
+      color: #766887;
+      font-size: 11px;
+      margin: 0 0 7px;
+    }
+
+    .pm-card strong {
+      color: #7445a0;
+      font-size: 20px;
+    }
+
+    #popular-categories .insight-card {
+      border-left-color: #218d91;
+      background: #eff9f9;
+    }
+
+    .insight-card h3 {
+      font-size: 14px;
+      margin: 0 0 6px;
+      color: #263b32;
+    }
+
+    .insight-card p {
+      font-size: 11px;
+      color: #7b877f;
+      margin: 0 0 7px;
+    }
+
+    .insight-card strong {
+      font-size: 17px;
     }
 
     .insights-empty {
-      background: white;
-      padding: 22px;
+      background: #f6f8f6;
+      padding: 20px;
       border-radius: 10px;
       text-align: center;
-      color: #68756d;
+      color: #77837b;
+      font-size: 13px;
+      grid-column: 1 / -1;
     }
 
-    .insights-period {
+    .category-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    .category-chart-row {
+      display: grid;
+      grid-template-columns: minmax(90px, 125px) 1fr 42px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-chart-name {
+      color: #354b40;
+      font-size: 12px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .category-chart-track {
+      height: 12px;
+      background: #edf1ee;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .category-chart-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 20px;
+      transition: width .5s ease;
+    }
+
+    .category-chart-value {
+      font-size: 12px;
+      color: #263c32;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .chart-caption {
+      font-size: 11px;
+      color: #7b877f;
+      margin-top: 16px;
+    }
+
+    #profit-opportunities,
+    #price-movements {
+      background: #f6f8f6;
+      border-radius: 10px;
+      padding: 18px;
+      color: #77837b;
       font-size: 13px;
-      color: #68756d;
+      text-align: center;
+    }
+
+    .insights-footer {
+      text-align: center;
+      padding: 12px 5px;
     }
 
     @media (min-width: 700px) {
       .insights-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      #trending-products,
+      #plagtometer-products,
+      #most-viewed-products,
+      #most-unlocked-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 390px) {
+      .category-chart-row {
+        grid-template-columns: 85px 1fr 35px;
+        gap: 7px;
+      }
+
+      .insights-section {
+        padding: 14px;
       }
     }
   </style>
@@ -97,106 +303,111 @@
 <main class="insights-container">
 
   <section class="insights-hero">
-    <p>UNDERSTAND THE MARKET</p>
+    <p class="insights-kicker">MARKETPLACE ANALYTICS</p>
     <h1>NiPlag Insights</h1>
-    <p>
-      Discover what buyers are viewing, saving and showing
-      interest in across the wholesale marketplace.
-    </p>
+    <p>Discover products gaining attention and categories attracting buyer interest.</p>
   </section>
 
   <section class="insights-section">
     <h2>Marketplace Overview</h2>
-    <p class="insights-period">Marketplace activity statistics</p>
+    <p class="section-description">Marketplace activity · Last 7 days</p>
 
     <div class="insights-grid">
+
       <div class="insight-card">
-        <span>Product views</span>
+        <span>Product Views</span>
         <strong id="total-views">—</strong>
       </div>
 
       <div class="insight-card">
-        <span>Bucket additions</span>
+        <span>Bucket Adds</span>
         <strong id="total-bucket-adds">—</strong>
       </div>
 
       <div class="insight-card">
-        <span>Unlock taps</span>
+        <span>Unlock Taps</span>
         <strong id="total-unlocks">—</strong>
       </div>
 
       <div class="insight-card">
-        <span>Trending products</span>
+        <span>Trending Products</span>
         <strong id="trending-count">—</strong>
       </div>
+
     </div>
+  </section>
+
+  <section class="insights-section">
+    <h2>📊 Category Performance</h2>
+    <p class="section-description">Categories ranked by marketplace engagement</p>
+
+    <div id="category-chart" class="category-chart">
+      <div class="insights-empty">Loading category data...</div>
+    </div>
+
+    <p class="chart-caption">Based on Plagtometer activity scores · Last 7 days</p>
   </section>
 
   <section class="insights-section">
     <h2>🔥 Trending Products</h2>
-    <p class="insights-period">Ranked by recent buyer engagement</p>
+    <p class="section-description">Products attracting the most engagement</p>
 
     <div id="trending-products" class="insights-empty">
-      Insights statistics are being prepared.
+      Loading trends...
     </div>
   </section>
 
   <section class="insights-section">
-    <h2>📊 Plagtometer (PM)</h2>
-    <p>
-      A NiPlag measure of product interest based on marketplace
-      engagement.
-    </p>
+    <h2>Plagtometer (PM)</h2>
+    <p class="section-description">Product engagement rankings</p>
 
     <div id="plagtometer-products">
-      <div class="insights-empty">
-        Plagtometer rankings will appear here.
-      </div>
+      <div class="insights-empty">Loading PM rankings...</div>
     </div>
   </section>
 
   <section class="insights-section">
-    <h2>👀 Most Viewed Products</h2>
+    <h2>👀 Most Viewed</h2>
+    <p class="section-description">Products receiving the most views</p>
+
     <div id="most-viewed-products" class="insights-empty">
-      Statistics will appear here.
+      Loading products...
     </div>
   </section>
 
   <section class="insights-section">
-    <h2>🔓 Most Unlocked Products</h2>
+    <h2>🔓 Most Unlocked</h2>
+    <p class="section-description">Products receiving the most unlock taps</p>
+
     <div id="most-unlocked-products" class="insights-empty">
-      Statistics will appear here.
-    </div>
-  </section>
-
-  <section class="insights-section">
-    <h2>🏷️ Popular Categories</h2>
-    <div id="popular-categories" class="insights-empty">
-      Category statistics will appear here.
+      Loading products...
     </div>
   </section>
 
   <section class="insights-section">
     <h2>💰 Best Profit Opportunities</h2>
-    <div id="profit-opportunities" class="insights-empty">
-      Product opportunities will appear here.
+    <div id="profit-opportunities">
+      Profit opportunities coming soon.
     </div>
   </section>
 
   <section class="insights-section">
     <h2>📉 Price Movements</h2>
-    <div id="price-movements" class="insights-empty">
-      Price movement information will appear here.
+    <div id="price-movements">
+      Price movement analysis coming soon.
     </div>
   </section>
 
-  <p class="insights-period" id="insights-updated">
-    Statistics update information will appear here.
-  </p>
+  <div class="insights-footer">
+    <p class="insights-period" id="insights-updated">
+      Statistics update information will appear here.
+    </p>
+  </div>
 
 </main>
-  <script type="module" src="js/insights.js"></script>
+
+<script type="module" src="js/insights.js"></script>
 
 </body>
   </html>
-  
+        
