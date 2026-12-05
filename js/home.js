@@ -331,6 +331,7 @@ function renderProfitOpportunities() {
   }).join("");
       }
 // TRENDING NOW
+
 function renderTrendingProducts(items) {
   if (!trendingContainer) return;
 
@@ -362,11 +363,14 @@ function renderTrendingProducts(items) {
     const detailsLink =
       `product.html?id=${encodeURIComponent(product.id)}`;
 
+    const points = Number(items.find(
+      item => item.productId === product.id
+    )?.points || 0);
+
     return `
       <article class="product-card home-product-card">
 
         <a href="${detailsLink}" class="product-open-link">
-
           ${image ? `
             <img
               class="home-product-image"
@@ -378,27 +382,37 @@ function renderTrendingProducts(items) {
           `}
 
           <h3>${escapeHTML(product.name)}</h3>
-
         </a>
 
-        <p class="muted">
-          ${escapeHTML(product.category || "Other")}
-        </p>
+        <div class="product-info">
 
-        <p class="home-product-price">
-          ${money(product.wholesalePrice)}
-        </p>
+          <p class="muted">
+            ${escapeHTML(product.category || "Other")}
+          </p>
 
-        <p class="muted">
-          🔥 ${Number(items.find(
-            item => item.productId === product.id
-          )?.points || 0)} PM
-        </p>
+          <p class="home-product-price">
+            ${money(product.wholesalePrice)}
+          </p>
 
-        <a href="${detailsLink}" class="btn btn-outline">
-          View product details
-        </a>
+          <div class="home-meta-row">
+            <span class="home-location">
+              📍 ${escapeHTML(product.supplierLocation || "Location unavailable")}
+            </span>
 
+            <span class="home-moq">
+              MOQ: ${escapeHTML(String(product.moq || 1))}
+            </span>
+          </div>
+
+          <p class="trending-pm">
+            🔥 ${points} PM
+          </p>
+
+          <a href="${detailsLink}" class="btn btn-outline">
+            View product details
+          </a>
+
+        </div>
       </article>
     `;
   }).join("");
