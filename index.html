@@ -782,6 +782,110 @@ main > section h1 {
   font-size: 18px;
   font-weight: 900;
     }
+    /* EXPLORE NIPLAG FEATURE CARDS */
+
+.explore-niplag {
+  margin: 0 0 28px;
+  padding: 15px;
+  background: #f1f6f2;
+  border: 1px solid #dfe9e1;
+  border-radius: 14px;
+}
+
+.explore-niplag > p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 5px 0 13px;
+}
+
+.explore-niplag-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.explore-niplag-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px;
+  background: #ffffff;
+  border: 1px solid #dfe8e1;
+  border-radius: 11px;
+  text-decoration: none;
+  color: #102b24;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.explore-niplag-card:active {
+  transform: scale(0.98);
+}
+
+.explore-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: #edf4ef;
+  font-size: 23px;
+}
+
+.explore-niplag-card h3 {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  color: #102b24;
+}
+
+.explore-niplag-card p {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #64736a;
+  margin: 0 0 6px;
+}
+
+.explore-link {
+  display: inline-block;
+  color: #167044;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.explore-calculator {
+  background: #102b24;
+  border-color: #102b24;
+}
+
+.explore-calculator h3 {
+  color: #ffffff;
+}
+
+.explore-calculator p {
+  color: #d2ded8;
+}
+
+.explore-calculator .explore-icon {
+  background: rgba(200,241,105,0.14);
+}
+
+.explore-calculator .explore-link {
+  color: #c8f169;
+}
+
+@media (min-width: 700px) {
+  .explore-niplag-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .explore-niplag-card {
+    align-items: flex-start;
+    min-height: 125px;
+  }
+    }
   </style>
 </head>
 
@@ -793,11 +897,6 @@ main > section h1 {
       <div class="logo">NiPlag<span>.</span></div>
       <p>Find it. Unlock it. Make money.</p>
 
-      <!-- QUICK FEATURE LINKS -->
-      <nav class="quick-links">
-        <a href="calculator.html">Profit calculator</a>
-        <a href="plag-product.html">For wholesalers</a>
-      </nav>
     </div>
   </header>
 
@@ -864,7 +963,44 @@ main > section h1 {
     <a class="category-btn" href="search.html?category=Others">Others</a>
   </div>
 </section>
+    <!-- EXPLORE NIPLAG -->
+<section class="explore-niplag">
+  <h2 class="section-title">Explore NiPlag</h2>
+  <p class="muted">
+    Discover suppliers, understand the market and find profitable opportunities.
+  </p>
 
+  <div class="explore-niplag-grid">
+
+    <a href="wholesale-suppliers-nairobi.html" class="explore-niplag-card">
+      <span class="explore-icon">📍</span>
+      <div>
+        <h3>Nairobi Wholesale</h3>
+        <p>Discover wholesale products and suppliers in Nairobi.</p>
+        <span class="explore-link">Explore Nairobi →</span>
+      </div>
+    </a>
+
+    <a href="insights.html" class="explore-niplag-card">
+      <span class="explore-icon">📊</span>
+      <div>
+        <h3>Market Insights</h3>
+        <p>Explore wholesale trends, market activity and pricing insights.</p>
+        <span class="explore-link">View insights →</span>
+      </div>
+    </a>
+
+    <a href="calculator.html" class="explore-niplag-card explore-calculator">
+      <span class="explore-icon">🧮</span>
+      <div>
+        <h3>Profit Calculator</h3>
+        <p>Estimate your costs, selling price and potential profit.</p>
+        <span class="explore-link">Calculate profit →</span>
+      </div>
+    </a>
+
+  </div>
+  </section>
     <!-- TRENDING NOW -->
 <section class="home-discovery-section trending-frame" style="margin-bottom:30px;">
   <h2 class="section-title">Trending Now 🔥</h2>
