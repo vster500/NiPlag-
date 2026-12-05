@@ -745,6 +745,7 @@ bucketClose.addEventListener("click", function() {
 });
 
 // INITIALIZE
+showTrendingSkeleton();
 renderBucket();
 loadHomeProducts();
   
