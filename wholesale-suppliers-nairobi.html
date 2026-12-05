@@ -359,6 +359,154 @@
         font-size: 19px;
       }
     }
+    
+/* NAIROBI PRODUCT CARDS — COMPACT DESIGN */
+
+.nai-product-grid .product-card {
+  background: #fff !important;
+  border: 1px solid #e6ebe5 !important;
+  border-radius: 13px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(16, 43, 36, 0.045);
+  min-width: 0;
+}
+
+.nai-product-grid .product-info {
+  padding: 9px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nai-product-grid .product-open-link {
+  display: block;
+  text-decoration: none;
+}
+
+.nai-product-grid .home-product-image {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #f7f8f5;
+  border-radius: 8px;
+  margin: 0 0 9px;
+}
+
+.nai-product-grid .search-image-placeholder {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f5ef;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.nai-product-grid .product-open-link h3 {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  margin: 0 0 5px !important;
+  color: #17231e;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 35px;
+}
+
+.nai-product-grid .home-verified {
+  font-size: 9px;
+  margin: 2px 0;
+}
+
+.nai-product-grid .search-product-category {
+  font-size: 10px !important;
+  margin: 0 !important;
+  color: #78847b;
+}
+
+.nai-product-grid .home-product-price {
+  font-size: 16px !important;
+  font-weight: 900;
+  color: #102b24;
+  margin: 2px 0 !important;
+}
+
+.nai-product-grid .search-product-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0 !important;
+}
+
+.nai-product-grid .search-product-meta {
+  font-size: 10px !important;
+  line-height: 1.3;
+  margin: 0 !important;
+  min-width: 0;
+}
+
+.nai-product-grid .search-profit-preview {
+  padding: 8px !important;
+  margin: 4px 0 !important;
+  border-radius: 8px;
+  background: #f0f7e5;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 6px;
+}
+
+.nai-product-grid .search-retail-label,
+.nai-product-grid .search-profit-label {
+  font-size: 10px !important;
+}
+
+.nai-product-grid .search-retail-price {
+  font-size: 11px;
+  text-align: right;
+}
+
+.nai-product-grid .search-profit-value {
+  font-size: 12px;
+  color: #315e27;
+  text-align: right;
+}
+
+.nai-product-grid .search-profit-preview small {
+  grid-column: 1 / -1;
+  font-size: 9px;
+  color: #71806d;
+}
+
+.nai-product-grid .search-details-btn {
+  padding: 8px 6px !important;
+  font-size: 11px !important;
+  margin-top: 3px;
+}
+
+.nai-product-grid .add-to-bucket {
+  padding: 9px 6px !important;
+  font-size: 11px !important;
+  margin: 0 !important;
+  border-radius: 7px;
+}
+
+@media (max-width: 380px) {
+  .nai-product-grid {
+    gap: 9px;
+  }
+
+  .nai-product-grid .product-info {
+    padding: 7px !important;
+  }
+
+  .nai-product-grid .search-product-meta {
+    font-size: 9px !important;
+  }
+  }
   </style>
 </head>
 
