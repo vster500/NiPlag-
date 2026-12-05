@@ -972,21 +972,19 @@ main > section h1 {
   }
   /* FORCE EXPLORE NIPLAG CARDS INTO ONE ROW */
 
-.explore-niplag-grid {
-  display: flex !important;
-  flex-wrap: nowrap !important;
+.explore-niplag-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 7px;
-  width: 100%;
 }
 
-.explore-niplag-card {
-  flex: 1 1 0 !important;
-  width: 0;
-  min-width: 0 !important;
-  max-width: none;
-  box-sizing: border-box;
-  overflow: hidden;
-    }
+.explore-niplag-card h3 {
+  margin: 0;
+}
+  
   </style>
 </head>
 
@@ -1072,20 +1070,19 @@ main > section h1 {
   <div class="explore-niplag-grid">
 
     <a href="wholesale-suppliers-nairobi.html" class="explore-niplag-card">
-      <span class="explore-icon">📍</span>
-      <h3>Nairobi Wholesale</h3>
-    </a>
+  <span class="explore-icon">📍</span>
+  <h3>Nairobi Wholesale</h3>
+</a>
 
-    <a href="insights.html" class="explore-niplag-card">
-      <span class="explore-icon">📊</span>
-      <h3>Market Insights</h3>
-    </a>
+<a href="insights.html" class="explore-niplag-card">
+  <span class="explore-icon">📊</span>
+  <h3>Market Insights</h3>
+</a>
 
-    <a href="calculator.html" class="explore-niplag-card explore-calculator">
-      <span class="explore-icon">🧮</span>
-      <h3>Profit Calculator</h3>
-    </a>
-
+<a href="calculator.html" class="explore-niplag-card explore-calculator">
+  <span class="explore-icon">🧮</span>
+  <h3>Profit Calculator</h3>
+</a>
   </div>
   </section>
 
