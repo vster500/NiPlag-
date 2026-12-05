@@ -254,6 +254,34 @@ productsContainer.innerHTML = displayProducts.slice(0, 8).map(product => {
     `;
   }).join("");
 }
+// TRENDING SKELETON LOADING
+
+function showTrendingSkeleton() {
+  if (!trendingContainer) return;
+
+  trendingContainer.innerHTML = Array.from(
+    { length: 4 },
+    () => `
+      <article class="product-card home-product-card trending-skeleton">
+        <div class="skeleton-image"></div>
+
+        <div class="product-info">
+          <div class="skeleton-line skeleton-title"></div>
+          <div class="skeleton-line skeleton-category"></div>
+          <div class="skeleton-line skeleton-price"></div>
+
+          <div class="skeleton-meta">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+
+          <div class="skeleton-line skeleton-button"></div>
+        </div>
+      </article>
+    `
+  ).join("");
+  }
+
 // BEST PROFIT OPPORTUNITIES
 
 function renderProfitOpportunities() {
