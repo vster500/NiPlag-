@@ -970,6 +970,23 @@ main > section h1 {
     padding: 15px;
   }
   }
+  /* FORCE EXPLORE NIPLAG CARDS INTO ONE ROW */
+
+.explore-niplag-grid {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 7px;
+  width: 100%;
+}
+
+.explore-niplag-card {
+  flex: 1 1 0 !important;
+  width: 0;
+  min-width: 0 !important;
+  max-width: none;
+  box-sizing: border-box;
+  overflow: hidden;
+    }
   </style>
 </head>
 
