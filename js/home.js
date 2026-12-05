@@ -329,9 +329,10 @@ function renderProfitOpportunities() {
             </span>
           </div>
 
-          <p class="profit-potential">
-            Potential profit: ${money(product.potentialProfit)} / unit
-          </p>
+          <div class="profit-potential">
+  <span>💰 POTENTIAL PROFIT / UNIT</span>
+  <strong>${money(product.potentialProfit)}</strong>
+</div>
 
           <a href="${detailsLink}" class="btn btn-outline">
             View product details
