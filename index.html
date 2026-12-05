@@ -976,67 +976,47 @@ main > section h1 {
   font-size: 10px;
   line-height: 1.2;
   font-weight: 800;
-  text-align: center;
-  margin: 0;
-  color: #102b24;
-  overflow-wrap: anywhere;
-}
-
-.explore-calculator {
-  background: #102b24;
-  border-color: #102b24;
-}
-
-.explore-calculator h3 {
-  color: #ffffff;
-}
-
-.explore-calculator .explore-icon {
-  color: #c8f169;
-}
-
-.explore-niplag-card:active {
-  transform: scale(0.97);
-}
-
-@media (min-width: 480px) {
-  .explore-niplag-card {
-    min-height: 95px;
-    padding: 9px 6px;
-  }
-
-  .explore-niplag-card h3 {
-    font-size: 11px;
-  }
-
-  .explore-icon {
-    font-size: 25px;
-  }
-  }
-  /* SIMPLE EXPLORE NAVIGATION */
+/* NIPLAG EXPLORE LINKS */
 
 .explore-links {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 12px 0 18px;
+  flex-wrap: nowrap;
+  gap: 5px;
+  margin: 14px 0 20px;
   padding: 9px 5px;
   background: #f1f6f2;
-  border-radius: 8px;
-  font-size: 11px;
+  border: 1px solid #dfe9e1;
+  border-radius: 10px;
+  overflow-x: auto;
 }
 
 .explore-links a {
+  display: inline-block;
+  padding: 8px 9px;
+  background: #ffffff;
+  border: 1px solid #dce6de;
+  border-radius: 7px;
   color: #102b24;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.explore-links a:last-child {
+  background: #102b24;
+  border-color: #102b24;
+  color: #c8f169;
 }
 
 .explore-links span {
-  color: #9aa79e;
-}
+  color: #89978e;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  }
   </style>
 </head>
 
