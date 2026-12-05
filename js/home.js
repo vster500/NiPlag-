@@ -255,6 +255,7 @@ productsContainer.innerHTML = displayProducts.slice(0, 8).map(product => {
   }).join("");
 }
 // BEST PROFIT OPPORTUNITIES
+
 function renderProfitOpportunities() {
   if (!profitContainer) return;
 
@@ -291,7 +292,6 @@ function renderProfitOpportunities() {
       <article class="product-card home-product-card">
 
         <a href="${detailsLink}" class="product-open-link">
-
           ${image ? `
             <img
               class="home-product-image"
@@ -303,33 +303,46 @@ function renderProfitOpportunities() {
           `}
 
           <h3>${escapeHTML(product.name)}</h3>
-
         </a>
 
-        <p class="muted">
-          ${escapeHTML(product.category || "Other")}
-        </p>
+        <div class="product-info">
 
-        <p class="home-product-price">
-          Wholesale: ${money(product.wholesalePrice)}
-        </p>
+          <p class="muted">
+            ${escapeHTML(product.category || "Other")}
+          </p>
 
-        <p>
-          Suggested retail: ${money(product.suggestedRetailPrice)}
-        </p>
+          <p class="home-product-price">
+            Wholesale: ${money(product.wholesalePrice)}
+          </p>
 
-        <p style="color:#26733d;font-weight:bold;">
-          Potential profit: ${money(product.potentialProfit)} / unit
-        </p>
+          <p class="profit-retail">
+            Retail: ${money(product.suggestedRetailPrice)}
+          </p>
 
-        <a href="${detailsLink}" class="btn btn-outline">
-          View product details
-        </a>
+          <div class="home-meta-row">
+            <span class="home-location">
+              📍 ${escapeHTML(product.supplierLocation || "Location unavailable")}
+            </span>
 
+            <span class="home-moq">
+              MOQ: ${escapeHTML(String(product.moq || 1))}
+            </span>
+          </div>
+
+          <p class="profit-potential">
+            Potential profit: ${money(product.potentialProfit)} / unit
+          </p>
+
+          <a href="${detailsLink}" class="btn btn-outline">
+            View product details
+          </a>
+
+        </div>
       </article>
     `;
   }).join("");
-      }
+}
+
 // TRENDING NOW
 
 function renderTrendingProducts(items) {
