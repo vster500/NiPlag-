@@ -4,12 +4,17 @@ import { db } from "./firebase.js";
 import {
   doc,
   getDoc,
+  getDocs,
+  collection,
+  query,
+  where,
+  limit,
   setDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
-
+const productSlug = params.get("p");
 const loading = document.getElementById("product-loading");
 const errorBox = document.getElementById("product-error");
 const content = document.getElementById("product-content");
@@ -137,16 +142,40 @@ function showError() {
 }
 
 async function loadProduct() {
-  if (!productId) {
+  if (!productId && !productSlug) {
     showError();
     return;
   }
 
   try {
-    const productRef = doc(db, "products", productId);
-    const productSnapshot = await getDoc(productRef);
+    let productSnapshot = null;
 
-    if (!productSnapshot.exists()) {
+    // PRIORITY 1: Find product using its slug
+    if (productSlug) {
+      const slugQuery = query(
+  collection(db, "products"),
+  where("slug", "==", productSlug),
+  where("status", "==", "published"),
+  limit(1)
+);
+      const slugResults = await getDocs(slugQuery);
+
+      if (!slugResults.empty) {
+        productSnapshot = slugResults.docs[0];
+      }
+    }
+
+    // PRIORITY 2: Fall back to the existing document ID
+    if (!productSnapshot && productId) {
+      const productRef = doc(db, "products", productId);
+      const idResult = await getDoc(productRef);
+
+      if (idResult.exists()) {
+        productSnapshot = idResult;
+      }
+    }
+
+    if (!productSnapshot || !productSnapshot.exists()) {
       showError();
       return;
     }
@@ -162,13 +191,13 @@ async function loadProduct() {
     }
 
     trackProductView(product.id);
-displayProduct(product);
+    displayProduct(product);
 
   } catch (error) {
     console.error("Product details error:", error);
     showError();
   }
-}
+  }
 
 function displayProduct(product) {
     // PRODUCT SEO METADATA
@@ -196,11 +225,12 @@ function displayProduct(product) {
 
   descriptionTag.content = metaDescription;
 
-  const canonicalUrl =
-    window.location.origin +
-    window.location.pathname +
-    "?id=" + encodeURIComponent(product.id);
+  const productSlug = product.slug || "";
 
+const canonicalUrl = productSlug
+  ? `https://niplag.co.ke/product.html?p=${encodeURIComponent(productSlug)}`
+  : `https://niplag.co.ke/product.html?id=${encodeURIComponent(product.id)}`;
+  
   let canonicalTag = document.querySelector(
     'link[rel="canonical"]'
   );
@@ -212,7 +242,15 @@ function displayProduct(product) {
   }
 
   canonicalTag.href = canonicalUrl;
-
+  // NORMALIZE PRODUCT URL TO SLUG
+if (productSlug && params.get("p") !== productSlug) {
+  window.history.replaceState(
+    {},
+    "",
+    `${window.location.pathname}?p=${encodeURIComponent(productSlug)}`
+  );
+}
+  
   const seoImagePath = safeImage(product.imageUrl);
 
   const productSchema = {
