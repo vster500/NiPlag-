@@ -186,8 +186,9 @@ function renderHomeProducts() {
 
 productsContainer.innerHTML = displayProducts.slice(0, 8).map(product => {
     const image = safeImage(product.imageUrl);
-    const detailsLink =
-      `product.html?id=${encodeURIComponent(product.id)}`;
+    const detailsLink = product.slug
+  ? `product.html?p=${encodeURIComponent(product.slug)}`
+  : `product.html?id=${encodeURIComponent(product.id)}`;
 
     return `
       <article class="product-card home-product-card">
@@ -402,9 +403,9 @@ function renderTrendingProducts(items) {
 
   trendingContainer.innerHTML = trendingProducts.map(product => {
     const image = safeImage(product.imageUrl);
-    const detailsLink =
-      `product.html?id=${encodeURIComponent(product.id)}`;
-
+    const detailsLink = product.slug
+  ? `product.html?p=${encodeURIComponent(product.slug)}`
+  : `product.html?id=${encodeURIComponent(product.id)}`;
     const points = Number(items.find(
       item => item.productId === product.id
     )?.points || 0);
@@ -573,9 +574,9 @@ async function loadPriceDrops() {
     priceDropsContainer.innerHTML = drops.map(item => {
       const product = item.product;
       const image = safeImage(product.imageUrl);
-      const detailsLink =
-        `product.html?id=${encodeURIComponent(product.id)}`;
-
+      const detailsLink = product.slug
+  ? `product.html?p=${encodeURIComponent(product.slug)}`
+  : `product.html?id=${encodeURIComponent(product.id)}`;
       return `
         <article class="product-card home-product-card">
 
