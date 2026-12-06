@@ -1017,9 +1017,10 @@ main > section h1 {
   font-weight: 700;
   flex-shrink: 0;
   }
-  //* TRENDING NOW SKELETON */
+   /* TRENDING NOW SKELETON */
 
 #home-trending .trending-skeleton {
+  position: relative;
   flex: 0 0 180px;
   width: 180px;
   min-width: 180px;
@@ -1094,7 +1095,36 @@ main > section h1 {
   height: 29px;
   margin-top: auto;
 }
+/* SUBTLE TRENDING LOADING WAVE */
 
+#home-trending .trending-skeleton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 241, 105, 0.45),
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+  filter: blur(1px);
+  z-index: 2;
+  pointer-events: none;
+  animation: trending-wave 2.8s ease-in-out infinite;
+}
+
+@keyframes trending-wave {
+  0% {
+    left: -60%;
+  }
+  100% {
+    left: 120%;
+  }
+  }
 @keyframes niplag-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
