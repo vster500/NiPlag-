@@ -61,9 +61,32 @@ function money(value) {
   return "KES " + Number(value || 0).toLocaleString("en-KE");
 }
 
+function createProductSlug(name, currentId = null) {
+  const baseSlug = String(name || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "") || "product";
+
+  let slug = baseSlug;
+  let counter = 2;
+
+  while (products.some(product =>
+    product.slug === slug && product.id !== currentId
+  )) {
+    slug = `${baseSlug}-${counter}`;
+    counter++;
+  }
+
+  return slug;
+}
+
 function normalizeProduct(id, data) {
   return {
     id,
+    slug: data.slug || "",
     name: data.name || "",
     category: data.category || "",
     description: data.description || "",
@@ -89,6 +112,7 @@ supplierTikTok: data.contactAccess === "free"
 function firestoreProduct(product) {
   return {
     name: product.name,
+    slug: product.slug,
     category: product.category,
     description: product.description,
     imageUrl: product.image,
@@ -154,7 +178,9 @@ function generateProductSitemap() {
     "https://niplag.co.ke/request-item.html",
     "https://niplag.co.ke/calculator.html",
     ...published.map(product =>
-      `https://niplag.co.ke/product.html?id=${encodeURIComponent(product.id)}`
+      product.slug
+  ? `https://niplag.co.ke/product.html?p=${encodeURIComponent(product.slug)}`
+  : `https://niplag.co.ke/product.html?id=${encodeURIComponent(product.id)}`
     )
   ];
 
@@ -595,6 +621,14 @@ supplierTikTok: accessSelect.value === "free"
     status
   };
 
+    // GENERATE OR PRESERVE PRODUCT SLUG
+  const existingProduct = editingId
+    ? products.find(item => item.id === editingId)
+    : null;
+
+  product.slug = existingProduct?.slug ||
+    createProductSlug(product.name, editingId);
+  
   if (
     !product.name ||
     !product.category ||
