@@ -65,9 +65,9 @@ function renderProducts(products) {
 
   resultsContainer.innerHTML = products.map(product => {
     const image = safeImage(product.imageUrl);
-    const detailsLink =
-      `product.html?id=${encodeURIComponent(product.id)}`;
-
+    const detailsLink = product.slug
+  ? `product.html?p=${encodeURIComponent(product.slug)}`
+  : `product.html?id=${encodeURIComponent(product.id)}`;
     return `
       <article class="product-card search-product-card">
 
