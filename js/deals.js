@@ -71,9 +71,9 @@ function renderDeals(products) {
     const retail = Number(product.suggestedRetailPrice || 0);
     const margin = retail - wholesale;
 
-    const detailsLink =
-      `product.html?id=${encodeURIComponent(product.id)}`;
-
+    const detailsLink = product.slug
+  ? `product.html?p=${encodeURIComponent(product.slug)}`
+  : `product.html?id=${encodeURIComponent(product.id)}`;
     let marginDisplay = "";
 
     if (retail > 0 && margin > 0) {
@@ -243,6 +243,7 @@ async function loadDeals() {
 
         return {
           id: item.id,
+          slug: product.slug || "",
           name: product.name || "",
           category: product.category || "Other",
           imageUrl: product.imageUrl || "",
