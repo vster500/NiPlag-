@@ -70,9 +70,9 @@ function renderProducts(products) {
 
   productsContainer.innerHTML = products.map(product => {
     const image = safeImage(product.imageUrl);
-    const detailsLink =
-      `product.html?id=${encodeURIComponent(product.id)}`;
-
+    const detailsLink = product.slug
+  ? `product.html?p=${encodeURIComponent(product.slug)}`
+  : `product.html?id=${encodeURIComponent(product.id)}`;
     const wholesale = Number(product.wholesalePrice || 0);
     const retail = Number(product.suggestedRetailPrice || 0);
     const profit = retail - wholesale;
